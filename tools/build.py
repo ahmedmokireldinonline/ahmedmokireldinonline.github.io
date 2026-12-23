@@ -342,7 +342,8 @@ def render(lang: str) -> str:
     ld = json.dumps(jsonld(lang), ensure_ascii=False, indent=1)
     coverage_chips = "".join(f'<span class="cov">{E(x)}</span>' for x in c["data"]["coverage"])
     # never point a <source> at a file that is not in the repo (the Arabic video is still pending)
-    vid_lang = "ar" if ((ROOT / "assets" / "video" / "intro-ar.mp4").exists() or VIDEO_SRC.get("ar")) else "en"
+    # Each page plays its own language's cut, falling back to English only when that cut is missing.
+    vid_lang = lang if ((ROOT / "assets" / "video" / ("intro-%s.mp4" % lang)).exists() or VIDEO_SRC.get(lang)) else "en"
     vid_src = VIDEO_SRC.get(vid_lang) or ("assets/video/intro-%s.mp4" % vid_lang)
     vid_note = " · الصوت في الفيديو إنجليزي" if (ar and vid_lang == "en") else ""
 
