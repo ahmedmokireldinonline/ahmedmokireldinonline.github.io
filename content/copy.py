@@ -696,3 +696,22 @@ PROOF = {
 }
 for _l in ("en", "ar"):
     C[_l]["proof"] = PROOF[_l]
+
+PROJ_PAGE = {
+    "en": {
+        "allWork": "Work", "home": "Home", "workLead": "One page per product: what it is for, what it does, and how to get it. Everything here comes from the product itself.",
+        "problem": "What it is for", "audience": "Who it is for", "does": "What it does",
+        "screens": "Screens", "permissions": "Permissions it asks for",
+        "package": "Package", "version": "Version", "released": "Released", "requires": "Requires",
+        "repo": "Open the repository",
+    },
+    "ar": {
+        "allWork": "أعمالي", "home": "الرئيسية", "workLead": "صفحة لكل منتج: ليه معمول، بيعمل إيه، وإزاي تحصل عليه. كل حاجة هنا من المنتج نفسه.",
+        "problem": "معمول ليه", "audience": "لمين", "does": "بيعمل إيه",
+        "screens": "شاشات", "permissions": "الصلاحيات اللي بيطلبها",
+        "package": "اسم الحزمة", "version": "الإصدار", "released": "تاريخ الإصدار", "requires": "بيحتاج",
+        "repo": "افتح المستودع",
+    },
+}
+for _l in ("en", "ar"):
+    C[_l]["proj_page"] = PROJ_PAGE[_l]
