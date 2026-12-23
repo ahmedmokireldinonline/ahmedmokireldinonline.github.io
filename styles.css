@@ -441,3 +441,11 @@ dialog.prog-panel::backdrop{background:rgba(6,17,35,.55)}
 .btn,.wa-btn,.voice-btn,.prog-chip,.svc-cta{display:inline-flex;align-items:center}
 input,textarea,select{font-size:16px;min-height:44px}
 @media (max-width:520px){.chip{min-height:36px;display:inline-flex;align-items:center}}
+.mq-credit{text-decoration:none}
+.mq-credit .mq-name{display:flex;flex-direction:column;line-height:1.15}
+.mq-credit small{font-size:12px;font-weight:700;color:var(--red)}
+.credits-note{font-size:12.5px;color:var(--muted);margin:6px 0 14px}
+/* the voice has a name: one line under the services heading */
+.voice-persona{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:9px 15px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;color:var(--ink)}
+.vp-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
