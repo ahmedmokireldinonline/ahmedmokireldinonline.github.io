@@ -160,7 +160,11 @@ def ratio(fg, bg):
 
 
 def check_contrast():
-    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    css = ""
+    for name in ("tokens.css", "styles.css"):
+        f = ROOT / name
+        if f.exists():
+            css += f.read_text(encoding="utf-8")
     tokens = dict(re.findall(r"(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})", css))
     pairs = [
         ("body text on page", "--body", "--paper"),
