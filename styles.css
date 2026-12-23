@@ -347,3 +347,9 @@ a.work-card:hover h3 svg{color:var(--red)}
 .brand-text strong{white-space:nowrap}
 @media (max-width:1180px){.nav a{padding:8px 9px;font-size:13px}.brand-text span{display:none}}
 @media (max-width:1000px){.nav a{padding:7px 7px;font-size:12.5px}}
+
+/* chosen mark */
+.brand-mark{border-radius:10px;display:block;flex:none;background:none}
+.brand-mark::after{content:none}
+.foot-brand{display:inline-flex;align-items:center;gap:9px}
+.foot-brand img{border-radius:6px;opacity:.9}
