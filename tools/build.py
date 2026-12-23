@@ -777,6 +777,10 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  // Media and range requests go straight to the network: caching a partial
+  // response stalls playback, and the browser handles seeking itself.
+  if (req.headers.has('range') || /\.(mp4|webm|m4a|mp3|wav)$/i.test(url.pathname)) return;
+
   // Assets: serve the cached copy, refresh it in the background.
   e.respondWith(
     caches.match(req).then((hit) => {
