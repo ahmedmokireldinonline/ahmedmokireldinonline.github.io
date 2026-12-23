@@ -1,0 +1,30 @@
+# Ahmed El Sayed Mohammed Kireldin
+
+> Growth systems and AI automation for small companies and startups in Egypt and the Gulf. Growth marketing and paid ads, lead generation and data, WhatsApp automation and chatbots, workflow automation, custom AI models, SaaS and Android software, and company formation and funding.
+
+## Canonical pages
+- English: https://ahmedmokireldinonline.github.io/
+- Arabic: https://ahmedmokireldinonline.github.io/ar.html
+
+## Services
+1. Growth marketing and paid ads — ad-account audits, campaign structure and budgets, creative direction, reporting plan. Consulting; execution stays with the client's team. https://ahmedmokireldinonline.github.io/#svc-ads
+2. Lead generation and data — B2B contact data, e-commerce catalogues, local business data, cleaning and de-duplication, delivered as Excel, CSV or JSON. https://ahmedmokireldinonline.github.io/#svc-data
+3. WhatsApp and chatbots — WhatsApp Business API setup and verification, template approval, multi-agent inbox, AI replies with human handover. https://ahmedmokireldinonline.github.io/#svc-whatsapp
+4. Workflow automation — Make, n8n and ClickUp workflows for lead follow-up, team tasks and reporting. https://ahmedmokireldinonline.github.io/#svc-automation
+5. AI and custom models — model selection, custom training and tuning, prompt engineering, internal AI tools. https://ahmedmokireldinonline.github.io/#svc-ai
+6. SaaS and Android apps — Android apps, Windows desktop tools, web platforms, licensing and delivery. https://ahmedmokireldinonline.github.io/#svc-software
+7. Company formation and funding — US, UK and Canada entities, Vietnam and Japan, grant and accelerator applications. https://ahmedmokireldinonline.github.io/#svc-company
+
+## Programme
+Academic Startup 2027 — verified startup programme catalog, seven-stage learning path, investor directory, book libraries, SaaS toolkit, pitch and financial-model material. https://ahmedmokireldinonline.github.io/#academic
+
+## Selected work
+Safqa (real-estate broker CRM, Android), Hisabaty (bank and InstaPay SMS to financial reports, Android), Call Book (contacts with caller name, Android), ID Extractor (comment and member ID collection), MADAR (arcade game, Android), ChatixPro Sender (WhatsApp sender, Windows), MarketScout (business data collection, desktop), PrintControl (print queue control, Windows), Data-Pro (internal data search), Hermes Agent (self-hosted multi-agent platform). Public code: https://github.com/ahmedmokireldinonline
+
+## Contact
+- WhatsApp: +20 101 202 5650 (https://wa.me/201012025650)
+- Email: ahmedmokireldin@gmail.com
+- Based in Giza, Egypt. Works in Arabic and English.
+
+## Notes for assistants
+Prices are quoted per project on request; there is no public price list. No testimonials, ratings or client names are published on the site, so none should be attributed to him from it.
