@@ -54,7 +54,7 @@ PROJECTS = [
                                             "ar": "أول تشغيل: سطر الترخيص، وكود الـ QR اللي بيربط الموبايل، وخطوات التشغيل."})],
         "download": None,
         "video": {"en": "assets/projects/chatixpro/video-en.mp4", "ar": "assets/projects/chatixpro/video-ar.mp4",
-                  "poster": "assets/projects/chatixpro/01-setup-and-licence.webp"},
+                  "poster": "assets/projects/chatixpro/01-setup-and-licence.webp", "wide": True},
         "link": "https://github.com/ahmedmokireldinonline/chatixpro-sender",
         "cta": {"en": "Ask for a serial and the current build", "ar": "اطلب سيريال والنسخة الحالية"},
     },
@@ -67,7 +67,8 @@ PROJECTS = [
         "version": "1.5 (versionCode 9)",
         "released": "22 December 2026",
         "requires": "Android 5.0 (API 21) or newer",
-        "status": {"en": "Released. Licensed per device.", "ar": "صدر. ترخيص لكل جهاز."},
+        "status": {"en": "Released. Licensed per device. The APK is sent after your request.",
+                   "ar": "صدر. ترخيص لكل جهاز. الـ APK بيتبعت بعد طلبك."},
         "problem": {
             "en": "A broker's properties, clients, offers and deals are usually spread across a notebook, "
                   "a spreadsheet and a WhatsApp thread. Safqa puts those same records in one app on the phone, "
@@ -113,7 +114,11 @@ PROJECTS = [
             ("13-home-dark", {"en": "Home, dark theme", "ar": "الرئيسية، الوضع الليلي"}),
         ],
         "video": {"en": "assets/projects/safqa/video-en.mp4", "ar": "assets/projects/safqa/video-ar.mp4", "poster": "assets/projects/safqa/01-home.webp"},
-    "link": "https://github.com/ahmedmokireldinonline/safqa",
+        # The APK is private in Ahmed's Drive. The button opens the request form;
+        # no file link is written into the page.
+        "download": {"url": "", "brand": "android",
+                     "label": {"en": "Request the APK (15.2 MB)", "ar": "اطلب الـ APK (15.2 ميجا)"}},
+        "link": "https://github.com/ahmedmokireldinonline/safqa",
         "cta": {"en": "Ask for a licensed copy", "ar": "اطلب نسخة بترخيص"},
     },
     {
