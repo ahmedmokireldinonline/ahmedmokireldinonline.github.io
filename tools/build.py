@@ -746,6 +746,21 @@ def render_project(lang, proj):
         shots = ('<section class="sec"><div class="wrap"><h2>%s</h2><div class="shots">%s</div></div></section>'
                  % (E(c["proj_page"]["screens"]), "".join(cells)))
 
+    video_html = ""
+    if proj.get("video"):
+        v = proj["video"]
+        vsrc = "%s%s" % (up, v[lang])
+        if (ROOT / v[lang]).exists():
+            video_html = ('<section class="sec" id="watch"><div class="wrap">'
+                          '<h2>%s</h2><p class="sec-lead">%s</p>'
+                          '<figure class="video-frame proj-video"><video controls preload="none" playsinline poster="%s%s">'
+                          '<source src="%s" type="video/mp4"></video>'
+                          '<figcaption>%s</figcaption></figure></div></section>'
+                          % (E(c["proj_page"]["videoTitle"][lang]) if isinstance(c["proj_page"]["videoTitle"], dict) else E(c["proj_page"]["videoTitle"]),
+                             E(c["proj_page"]["videoLead"][lang]) if isinstance(c["proj_page"]["videoLead"], dict) else E(c["proj_page"]["videoLead"]),
+                             up, v["poster"], vsrc,
+                             E(VOICE_PERSONA[lang]["line"].format(name=VOICE_PERSONA[lang]["name"]))))
+
     perms = ""
     if proj.get("permissions"):
         perms = ('<section class="sec sec-alt"><div class="wrap"><h2>%s</h2><ul class="ticks">%s</ul></div></section>'
@@ -850,6 +865,7 @@ def render_project(lang, proj):
       <ul class="ticks">{ul(proj["does"][lang])}</ul>
     </div>
   </section>
+  {video_html}
   {shots}
   {perms}
   <section class="sec">
