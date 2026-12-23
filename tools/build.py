@@ -751,15 +751,23 @@ def render_project(lang, proj):
         v = proj["video"]
         vsrc = "%s%s" % (up, v[lang])
         if (ROOT / v[lang]).exists():
+            vtitle = c["proj_page"]["videoTitle"]
+            vlead = c["proj_page"]["videoLead"]
             video_html = ('<section class="sec" id="watch"><div class="wrap">'
                           '<h2>%s</h2><p class="sec-lead">%s</p>'
                           '<figure class="video-frame proj-video"><video controls preload="none" playsinline poster="%s%s">'
                           '<source src="%s" type="video/mp4"></video>'
                           '<figcaption>%s</figcaption></figure></div></section>'
-                          % (E(c["proj_page"]["videoTitle"][lang]) if isinstance(c["proj_page"]["videoTitle"], dict) else E(c["proj_page"]["videoTitle"]),
-                             E(c["proj_page"]["videoLead"][lang]) if isinstance(c["proj_page"]["videoLead"], dict) else E(c["proj_page"]["videoLead"]),
+                          % (E(vtitle[lang] if isinstance(vtitle, dict) else vtitle),
+                             E(vlead[lang] if isinstance(vlead, dict) else vlead),
                              up, v["poster"], vsrc,
                              E(VOICE_PERSONA[lang]["line"].format(name=VOICE_PERSONA[lang]["name"]))))
+            if v.get("wide"):
+                # inline, so a cached styles.css cannot keep the portrait frame
+                video_html = video_html.replace('class="video-frame proj-video"',
+                                                'class="video-frame proj-video wide"')
+                video_html = ('<style>.proj-video.wide{max-width:760px}'
+                              '.proj-video.wide video{aspect-ratio:16/9}</style>' + video_html)
 
     perms = ""
     if proj.get("permissions"):
@@ -1086,3 +1094,47 @@ self.addEventListener('fetch', (e) => {
 print("wrote sw.js cache", VERSION)
 write_project_pages()
 print("wrote index.html", len(render("en")), "ar.html", len(render("ar")))
+
+
+# ---- content-hashed asset names -------------------------------------------
+# styles.css, app.js and tokens.css are written out under a content hash and
+# every page points at the hashed name, so a browser or a service worker can
+# never serve yesterday's file after a change. The plain files stay in the repo
+# as the sources the build reads.
+def version_assets():
+    import hashlib as _h
+    pairs = []
+    for src, stem, ext in (("tokens.css", "tokens", ".css"),
+                           ("styles.css", "styles", ".css"),
+                           ("app.js", "app", ".js")):
+        data = (ROOT / src).read_bytes()
+        tag = _h.sha256(data).hexdigest()[:8]
+        out = "%s.%s%s" % (stem, tag, ext)
+        (ROOT / out).write_bytes(data)
+        pairs.append((src, out))
+        for old in ROOT.glob("%s.*%s" % (stem, ext)):
+            if old.name != out and old.name != src:
+                print("stale asset to delete from the repo:", old.name)
+                old.unlink()
+    return dict(pairs)
+
+
+_ASSET_MAP = version_assets()
+_PAGES = [ROOT / "index.html", ROOT / "ar.html"]
+for _base in ("work", "ar/work"):
+    _d = ROOT / _base
+    if _d.exists():
+        _PAGES += sorted(_d.rglob("index.html"))
+for _page in _PAGES:
+    _html = _page.read_text(encoding="utf-8")
+    for _src, _out in _ASSET_MAP.items():
+        _html = _html.replace(_src, _out)
+    _page.write_text(_html, encoding="utf-8")
+
+_sw = ROOT / "sw.js"
+_swt = _sw.read_text(encoding="utf-8")
+for _src, _out in _ASSET_MAP.items():
+    _swt = _swt.replace("/" + _src, "/" + _out)
+_swt = _swt.replace("const CACHE = 'ahmed-site-", "const CACHE = 'ahmed-site-v2-")
+_sw.write_text(_swt, encoding="utf-8")
+print("hashed assets:", _ASSET_MAP)
