@@ -21,6 +21,17 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "ar.html"]
+
+
+def all_pages():
+    """Every generated page is checked, including the per-project pages."""
+    pages = list(PAGES)
+    for base in ("work", "ar/work"):
+        root = ROOT / base
+        if root.exists():
+            for f in sorted(root.rglob("index.html")):
+                pages.append(str(f.relative_to(ROOT)))
+    return pages
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
         "link", "meta", "param", "source", "track", "wbr"}
 FORBIDDEN_NUMBERS = ["201042120623", "1042120623"]
@@ -94,7 +105,10 @@ def check_refs(name, doc):
         path = r.split("?")[0].split("#")[0]
         if not path:
             continue
-        target = (ROOT / path.lstrip("/")) if path.startswith("/") else (ROOT / path)
+        if path.startswith("/"):
+            target = ROOT / path.lstrip("/")
+        else:
+            target = (ROOT / name).parent / path
         if not target.exists():
             fail("link", f"{name}: {r} does not exist in the repo")
 
@@ -140,8 +154,8 @@ def check_text_guards(name, raw):
     for n in FORBIDDEN_NUMBERS:
         if n in raw:
             fail("forbidden", f"{name}: contains the number that must never be published ({n})")
-    if re.search(r'https?://(www\.)?github\.com', raw):
-        fail("github", f"{name}: contains a GitHub link; the owner asked for none on the personal page")
+    if name in ("index.html", "ar.html") and re.search(r'https?://(www\.)?github\.com', raw):
+        fail("github", f"{name}: contains a GitHub link; the owner asked for none on the home pages")
 
 
 def luminance(hexcolor):
@@ -188,7 +202,7 @@ def check_contrast():
 
 def main():
     load_baseline()
-    docs = {name: parse(name) for name in PAGES}
+    docs = {name: parse(name) for name in all_pages()}
     for name, doc in docs.items():
         raw = (ROOT / name).read_text(encoding="utf-8")
         check_refs(name, doc)
@@ -197,6 +211,13 @@ def main():
         check_images(name, doc)
         check_text_guards(name, raw)
     check_parity(docs["index.html"], docs["ar.html"])
+    for name in docs:
+        if name.startswith("work/"):
+            twin = "ar/" + name
+            if twin not in docs:
+                fail("parity", f"{name} has no Arabic twin at {twin}")
+            else:
+                check_parity(docs[name], docs[twin])
     check_contrast()
 
     for n in notes:

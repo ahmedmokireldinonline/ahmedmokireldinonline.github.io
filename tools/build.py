@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from content.copy import C, WA, EMAIL, LINKS, SOCIAL, VIDEO_SRC, VOICE_PERSONA, service_links
+from content.projects import PROJECTS
 from tools.brands import BRANDS
 
 BASE = "https://ahmedmokireldinonline.github.io/"
@@ -575,6 +576,7 @@ def render(lang: str) -> str:
           <button type="button" class="slider-btn" data-dir="1" aria-label="Next">›</button>
         </div>
       </div>
+      <div style="margin-top:24px"><a class="btn btn-ghost" href="{'ar/work/' if ar else 'work/'}">{E('تفاصيل كل مشروع' if ar else 'See every project in detail')}</a></div>
       <h3 style="margin:34px 0 0;font-size:16px">{E(c["work"]["sitesTitle"])}</h3>
       <div class="sites">{sites}</div>
     </div>
@@ -708,6 +710,243 @@ def render(lang: str) -> str:
 
 (ROOT / "index.html").write_text(render("en"), encoding="utf-8")
 (ROOT / "ar.html").write_text(render("ar"), encoding="utf-8")
+
+# ---------------------------------------------------------------- project pages
+def _up(lang):
+    return "../../../" if lang == "ar" else "../../"
+
+
+def render_project(lang, proj):
+    """One product page. Every sentence comes from content/projects.py, which is
+    sourced from the product's own repository README."""
+    c = C[lang]
+    ar = lang == "ar"
+    up = _up(lang)
+    home = up + ("ar.html" if ar else "index.html")
+    work_index = "../"
+    other = ("../../ar/work/" if not ar else "../../work/") + proj["slug"] + "/"
+    E = html.escape
+
+    badges = "".join(
+        '<span class="plat-badge">%s<span>%s</span></span>' % (brand_svg(k, 16) if k else "", E(label))
+        for k, label in proj["platforms"])
+
+    def ul(items):
+        return "".join("<li>%s</li>" % E(x) for x in items)
+
+    shots = ""
+    if proj["shots"]:
+        cells = []
+        for name, alts in proj["shots"]:
+            base = "%sassets/projects/%s/%s" % (up, proj["slug"], name)
+            cells.append(
+                '<figure class="shot"><img src="%s.webp" srcset="%s.webp 390w, %s@2x.webp 780w" '
+                'sizes="(max-width: 780px) 44vw, 240px" width="390" height="844" alt="%s" loading="lazy">'
+                '<figcaption>%s</figcaption></figure>' % (base, base, base, E(alts[lang]), E(alts[lang])))
+        shots = ('<section class="sec"><div class="wrap"><h2>%s</h2><div class="shots">%s</div></div></section>'
+                 % (E(c["proj_page"]["screens"]), "".join(cells)))
+
+    perms = ""
+    if proj.get("permissions"):
+        perms = ('<section class="sec sec-alt"><div class="wrap"><h2>%s</h2><ul class="ticks">%s</ul></div></section>'
+                 % (E(c["proj_page"]["permissions"]), ul(proj["permissions"][lang])))
+
+    dl = proj.get("download")
+    dl_html = ""
+    if dl:
+        dl_html = ('<a class="btn btn-primary btn-dl" href="%s" rel="noopener">%s<span>%s</span></a>'
+                   % (E(dl["url"]), brand_svg(dl["brand"], 18), E(dl["label"][lang])))
+
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": proj["name"],
+        "applicationCategory": "BusinessApplication" if proj["slug"] != "madar" else "GameApplication",
+        "operatingSystem": "Android" if proj["platforms"][0][0] == "android" else "Windows",
+        "softwareVersion": proj["version"],
+        "url": BASE + ("ar/work/" if ar else "work/") + proj["slug"] + "/",
+        "description": proj["problem"][lang],
+        "author": {"@type": "Person", "name": c["hero"]["name"], "@id": BASE + "#person"},
+    }
+    if proj.get("link"):
+        ld["sameAs"] = proj["link"]
+
+    title = "%s — %s" % (proj["name"], proj["kind"][lang])
+    wa_text = html.escape(proj["cta"][lang] + " - " + proj["name"])
+    return f'''<!doctype html>
+<html lang="{c["lang"]}" dir="{c["dir"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{E(title)}</title>
+<meta name="description" content="{E(proj["problem"][lang][:150])}">
+<meta name="theme-color" content="#061123">
+<link rel="canonical" href="{BASE}{"ar/work/" if ar else "work/"}{proj["slug"]}/">
+<link rel="alternate" hreflang="en" href="{BASE}work/{proj["slug"]}/">
+<link rel="alternate" hreflang="ar" href="{BASE}ar/work/{proj["slug"]}/">
+<link rel="alternate" hreflang="x-default" href="{BASE}work/{proj["slug"]}/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(proj["problem"][lang][:150])}">
+<meta property="og:url" content="{BASE}{"ar/work/" if ar else "work/"}{proj["slug"]}/">
+<meta property="og:image" content="{BASE}assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{up}favicon.ico" sizes="any">
+<link rel="icon" href="{up}assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
+<link rel="preload" href="{up}assets/fonts/readex-pro-{("arabic" if ar else "latin")}.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<link rel="manifest" href="{up}manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="{up}tokens.css">
+<link rel="stylesheet" href="{up}styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">{E(c["skip"])}</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="{home}">
+      <img class="brand-mark" src="{up}assets/logo.svg" alt="" width="38" height="38">
+      <span class="brand-text"><strong>{E(c["brandName"])}</strong><span>{E(c["brandRole"])}</span></span>
+    </a>
+    <nav class="head-nav" aria-label="{E(c["menu"])}">
+      <a href="{work_index}">{E(c["proj_page"]["allWork"])}</a>
+      <a href="{home}">{E(c["proj_page"]["home"])}</a>
+      <a href="{other}" hreflang="{"ar" if not ar else "en"}" lang="{"ar" if not ar else "en"}">{E(c["otherLabel"])}</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="sec proj-hero">
+    <div class="wrap">
+      <p class="eyebrow eyebrow-dark"><i></i>{E(proj["kind"][lang])}</p>
+      <h1>{E(proj["name"])}</h1>
+      <div class="plat">{badges}</div>
+      <p class="proj-status">{E(proj["status"][lang])}</p>
+      {dl_html}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap proj-two">
+      <div>
+        <h2>{E(c["proj_page"]["problem"])}</h2>
+        <p>{E(proj["problem"][lang])}</p>
+        <h2>{E(c["proj_page"]["audience"])}</h2>
+        <p>{E(proj["audience"][lang])}</p>
+      </div>
+      <dl class="specs">
+        <dt>{E(c["proj_page"]["package"])}</dt><dd>{E(proj["package"])}</dd>
+        <dt>{E(c["proj_page"]["version"])}</dt><dd>{E(proj["version"])}</dd>
+        <dt>{E(c["proj_page"]["released"])}</dt><dd>{E(proj["released"])}</dd>
+        <dt>{E(c["proj_page"]["requires"])}</dt><dd>{E(proj["requires"])}</dd>
+      </dl>
+    </div>
+  </section>
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <h2>{E(c["proj_page"]["does"])}</h2>
+      <ul class="ticks">{ul(proj["does"][lang])}</ul>
+    </div>
+  </section>
+  {shots}
+  {perms}
+  <section class="sec">
+    <div class="wrap proj-cta">
+      <a class="btn btn-primary" href="{WA}?text={wa_text}" target="_blank" rel="noopener">{E(proj["cta"][lang])}</a>
+      <a class="btn" href="{proj["link"]}" target="_blank" rel="noopener">{E(c["proj_page"]["repo"])}</a>
+    </div>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap foot-inner">
+  <span>© 2026 {E(c["hero"]["name"])}</span>
+  <span class="foot-right"><a href="{home}">{E(c["proj_page"]["home"])}</a></span>
+</div></footer>
+</body>
+</html>
+'''
+
+
+def render_work_index(lang):
+    c = C[lang]
+    ar = lang == "ar"
+    up = "../../" if ar else "../"
+    home = up + ("ar.html" if ar else "index.html")
+    other = "../" if ar else "../ar/work/"
+    E = html.escape
+    cards = []
+    for p_ in PROJECTS:
+        cards.append('<a class="card work-card" href="%s/"><div class="kind">%s</div><h2 class="card-h">%s %s</h2><p>%s</p></a>'
+                     % (p_["slug"], E(p_["kind"][lang]), E(p_["name"]), ARROW, E(p_["problem"][lang][:150])))
+    return f'''<!doctype html>
+<html lang="{c["lang"]}" dir="{c["dir"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'">
+<title>{E(c["proj_page"]["allWork"])} — {E(c["brandName"])}</title>
+<meta name="description" content="{E(c["proj_page"]["workLead"])}">
+<link rel="canonical" href="{BASE}{"ar/work/" if ar else "work/"}">
+<link rel="alternate" hreflang="en" href="{BASE}work/">
+<link rel="alternate" hreflang="ar" href="{BASE}ar/work/">
+<link rel="icon" href="{up}favicon.ico" sizes="any">
+<link rel="preload" href="{up}assets/fonts/readex-pro-{("arabic" if ar else "latin")}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}tokens.css">
+<link rel="stylesheet" href="{up}styles.css">
+</head>
+<body id="top">
+<header class="site-head"><div class="wrap head-inner">
+  <a class="brand" href="{home}"><img class="brand-mark" src="{up}assets/logo.svg" alt="" width="38" height="38">
+  <span class="brand-text"><strong>{E(c["brandName"])}</strong><span>{E(c["brandRole"])}</span></span></a>
+  <nav class="head-nav" aria-label="{E(c["menu"])}"><a href="{home}">{E(c["proj_page"]["home"])}</a>
+  <a href="{other}" hreflang="{"en" if ar else "ar"}" lang="{"en" if ar else "ar"}">{E(c["otherLabel"])}</a></nav>
+</div></header>
+<main id="main">
+  <section class="sec"><div class="wrap">
+    <p class="eyebrow eyebrow-dark"><i></i>{E(c["proj_page"]["allWork"])}</p>
+    <h1>{E(c["proj_page"]["allWork"])}</h1>
+    <p>{E(c["proj_page"]["workLead"])}</p>
+    <div class="grid-2 work-grid">{"".join(cards)}</div>
+  </div></section>
+</main>
+<footer class="site-foot"><div class="wrap foot-inner"><span>© 2026 {E(c["hero"]["name"])}</span></div></footer>
+</body>
+</html>
+'''
+
+
+def write_project_pages():
+    for lang in ("en", "ar"):
+        base = ROOT / ("ar/work" if lang == "ar" else "work")
+        base.mkdir(parents=True, exist_ok=True)
+        for proj in PROJECTS:
+            d = base / proj["slug"]
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(render_project(lang, proj), encoding="utf-8")
+        (base / "index.html").write_text(render_work_index(lang), encoding="utf-8")
+    def pair(en, ar, pri):
+        return ('  <url><loc>%s</loc><changefreq>monthly</changefreq><priority>%s</priority>'
+                '<xhtml:link rel="alternate" hreflang="en" href="%s"/>'
+                '<xhtml:link rel="alternate" hreflang="ar" href="%s"/>'
+                '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>\n'
+                '  <url><loc>%s</loc><changefreq>monthly</changefreq><priority>%s</priority>'
+                '<xhtml:link rel="alternate" hreflang="en" href="%s"/>'
+                '<xhtml:link rel="alternate" hreflang="ar" href="%s"/>'
+                '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>\n'
+                % (en, pri, en, ar, en, ar, pri, en, ar, en))
+
+    urls = pair(BASE, BASE + "ar.html", "1.0")
+    urls += pair(BASE + "work/", BASE + "ar/work/", "0.8")
+    for _p in PROJECTS:
+        urls += pair(BASE + "work/" + _p["slug"] + "/", BASE + "ar/work/" + _p["slug"] + "/", "0.7")
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '</urlset>\n',
+        encoding="utf-8")
+    print("wrote project pages:", len(PROJECTS) * 2 + 2)
+
 (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: " + BASE + "sitemap.xml\n", encoding="utf-8")
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -800,4 +1039,5 @@ self.addEventListener('fetch', (e) => {
 
 (ROOT / "sw.js").write_text(SW, encoding="utf-8")
 print("wrote sw.js cache", VERSION)
+write_project_pages()
 print("wrote index.html", len(render("en")), "ar.html", len(render("ar")))
