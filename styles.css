@@ -402,9 +402,9 @@ dialog.prog-panel::backdrop{background:rgba(6,17,35,.55)}
 
 /* moving rows of official marks: seamless loop, names included, RTL-aware */
 .marquee{
-  position:relative;overflow:hidden;padding-block:10px;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
-  mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
+  position:relative;overflow:hidden;padding-block:12px;padding-inline:4px;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);
 }
 .marquee-track{display:flex;width:max-content;animation:mq-left 46s linear infinite;will-change:transform}
 .marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
