@@ -1,0 +1,15 @@
+# Known, accepted defects at the moment the build pipeline landed (23 Dec 2026).
+#
+# Format: <check>|<detail> exactly as tools/checks.py prints it.
+# This list may only shrink. When a defect is fixed, delete its line so the
+# check starts guarding it again.
+
+dup-id|index.html: id 'ig-grad' appears more than once
+img-size|index.html: assets/console.png has no width/height (layout shift)
+link|ar.html: assets/video/intro-ar.mp4 does not exist in the repo
+dup-id|ar.html: id 'ig-grad' appears more than once
+img-size|ar.html: assets/console.png has no width/height (layout shift)
+parity|index.html and ar.html diverge at element 469: ('span', ('plat-badge',), '') vs ('article', ('card', 'work-card'), '')
+parity|element count differs: index.html 858 vs ar.html 824
+contrast|muted text on page: #66748c on #f7f9fc = 4.48:1, below AA 4.5:1
+contrast|teal label on white: #0d9488 on #fff = 3.74:1, below AA 4.5:1
