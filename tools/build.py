@@ -61,9 +61,12 @@ BRAND_COLORS = {
     "tiktok": "#000000", "youtube": "#FF0000",
     "shopify": "#7AB55C", "n8n": "#EA4B71", "make": "#6D00CC",
     "clickup": "#7B68EE", "openai": "#0A0A0A", "android": "#3DDC84",
-    "googlechrome": "#4285F4",
+    "googlechrome": "#4285F4", "meta": "#0866FF",
 }
 _BRAND_CACHE = {}
+
+_GRAD_N = [0]
+
 
 def brand_svg(key, size=22, color=None, extra_class=""):
     """Inline the official Simple Icons glyph for a brand, in its brand colour."""
@@ -75,11 +78,13 @@ def brand_svg(key, size=22, color=None, extra_class=""):
     fill = color or BRAND_COLORS.get(key, "currentColor")
     if key == "instagram" and not color:
         # Instagram's official gradient, top-left to bottom-right
-        defs = ('<defs><linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0">'
+        _GRAD_N[0] += 1
+        gid = "ig-grad-%d" % _GRAD_N[0]
+        defs = ('<defs><linearGradient id="%s" x1="0" y1="1" x2="1" y2="0">'
                 '<stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/>'
                 '<stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/>'
-                '<stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs>')
-        body = defs + "".join('<path fill="url(#ig-grad)" d="%s"/>' % d for d in paths)
+                '<stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs>') % gid
+        body = defs + "".join('<path fill="url(#%s)" d="%s"/>' % (gid, d) for d in paths)
     else:
         body = "".join('<path fill="%s" d="%s"/>' % (fill, d) for d in paths)
     return ('<svg class="%s" viewBox="0 0 24 24" width="%d" height="%d" role="img" aria-hidden="true" '
@@ -138,23 +143,27 @@ def testimonials():
 WORK_SHOTS = {"Hermes Agent": "assets/console.png"}
 
 
-def platform_badges(kind):
-    k = (kind or "").lower()
-    out = []
-    if "android" in k:
-        out.append(("android", "Android"))
-    if "chrome" in k:
-        out.append(("googlechrome", "Chrome extension"))
-    if "windows" in k or "desktop" in k:
-        out.append((None, "Windows 10/11" if "windows" in k else "Desktop"))
-    if "web" in k:
-        out.append((None, "Web"))
-    if "self-hosted" in k:
-        out.append((None, "Self-hosted"))
-    return out
+PLATFORMS = {
+    "Safqa": [("android", "Android")],
+    "Hisabaty": [("android", "Android")],
+    "Call Book": [("android", "Android")],
+    "ID Extractor": [("android", "Android"), ("googlechrome", "Chrome extension")],
+    "MADAR": [("android", "Android")],
+    "ChatixPro Sender": [(None, "Windows 10/11")],
+    "MarketScout": [(None, "Desktop")],
+    "PrintControl": [(None, "Windows 10/11")],
+    "Data-Pro": [(None, "Desktop")],
+    "Hermes Agent": [(None, "Self-hosted")],
+}
+
+
+def platform_badges(name):
+    """Badges are keyed by project name, so both languages get the same marks."""
+    return PLATFORMS.get(name, [])
 
 
 def render(lang: str) -> str:
+    _GRAD_N[0] = 0
     c = C[lang]
     ar = lang == "ar"
     nav = "\n".join(
@@ -202,9 +211,11 @@ def render(lang: str) -> str:
     for name, kind, desc, url in c["work"]["items"]:
         badges = "".join(
             ('<span class="plat-badge">' + (brand_svg(k, 14) if k else '') + '<span>' + E(label) + '</span></span>')
-            for k, label in platform_badges(kind))
+            for k, label in platform_badges(name))
         shot = WORK_SHOTS.get(name)
-        shot_html = f'<img class="work-shot" src="{shot}" alt="{E(name)} interface" loading="lazy" />' if shot else ""
+        shot_html = (f'<picture><source type="image/webp" srcset="assets/console-800.webp 800w, assets/console-1600.webp 1600w" '
+                     f'sizes="(max-width: 780px) 84vw, 340px"><img class="work-shot" src="{shot}" alt="{E(name)} interface" '
+                     f'width="1600" height="813" loading="lazy"></picture>') if shot else ""
         if url:
             work_cards.append(f'''<a class="card work-card" href="{url}" target="_blank" rel="noopener">
               {shot_html}
@@ -278,9 +289,17 @@ def render(lang: str) -> str:
 
 """).format(**{"E": E, "c": c})
     proof_cards = "".join('<article class="card"><h3>' + E(t) + '</h3><p>' + E(d) + '</p></article>' for t, d in c["proof"]["items"])
-    _pk = ["whatsapp", "facebook", "instagram", "linkedin", "tiktok", "youtube", "telegram", "threads"]
-    proof_platforms = "".join('<span class="pf" title="%s">%s</span>' % (k.capitalize(), brand_svg(k, 22)) for k in _pk)
-    proof_tools = "".join('<span class="pf" title="%s">%s</span>' % (k.capitalize(), brand_svg(k, 22)) for k in c["proof"]["tools"])
+    def marquee(items):
+        """A seamless loop: the same chips twice, the second copy hidden from assistive tech."""
+        chips = "".join(
+            '<span class="mq-item">%s<span class="mq-name">%s</span></span>' % (brand_svg(k, 18), E(label))
+            for k, label in items)
+        return ('<div class="marquee">'
+                '<div class="marquee-track">%s<span class="mq-dup" aria-hidden="true">%s</span></div>'
+                '</div>') % (chips, chips)
+
+    marquee_one = marquee(c["proof"]["row1"])
+    marquee_two = marquee(c["proof"]["row2"])
     prog_filters = "".join('<button type="button" class="prog-chip" data-f="%s">%s</button>' % (E(f), E(f)) for f in c["prog"]["filters"])
     re_cards = "".join('<article class="card"><h3>' + E(t) + '</h3><p>' + E(d) + '</p></article>' for t, d in c["re"]["items"])
     store_cards = "".join('<article class="card"><h3>' + E(n) + '</h3><p>' + E(d) + '</p></article>' for n, d in c["store"]["items"])
@@ -293,6 +312,10 @@ def render(lang: str) -> str:
     faq_items = "".join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in c["faq"])
     ld = json.dumps(jsonld(lang), ensure_ascii=False, indent=1)
     coverage_chips = "".join(f'<span class="cov">{E(x)}</span>' for x in c["data"]["coverage"])
+    # never point a <source> at a file that is not in the repo (the Arabic video is still pending)
+    vid_lang = "ar" if (ROOT / "assets" / "video" / "intro-ar.mp4").exists() else "en"
+    vid_note = " · الصوت في الفيديو إنجليزي" if (ar and vid_lang == "en") else ""
+
     acad_facts = "".join(f'<div class="acad-fact"><strong>{E(n)}</strong><span>{E(l)}</span></div>' for n, l in c["academic"]["facts"])
     acad_rows = "".join(f'<div class="acad-row"><span class="acad-num">{E(n)}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div>' for n, t, d in c["academic"]["rows"])
 
@@ -301,6 +324,8 @@ def render(lang: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{E(c["title"])}</title>
 <meta name="description" content="{E(c["desc"])}">
 <meta name="theme-color" content="#061123">
@@ -323,12 +348,11 @@ def render(lang: str) -> str:
 <link rel="icon" href="assets/icon-16.png" type="image/png" sizes="16x16">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200..700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/readex-pro-{('arabic' if ar else 'latin')}.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">\n{ld}\n</script>\n<link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="styles.css">
 <script defer src="app.js"></script>
 </head>
@@ -366,7 +390,10 @@ def render(lang: str) -> str:
         <div class="hero-meta">{chips}</div>
       </div>
       <div class="portrait-card">
-        <img src="assets/portrait.jpg" alt="{E(c["hero"]["name"])}" width="860" height="1072" loading="eager">
+        <picture>
+          <source type="image/webp" srcset="assets/portrait-430.webp 430w, assets/portrait-860.webp 860w" sizes="(max-width: 700px) 38vw, 300px">
+          <img src="assets/portrait.jpg" alt="{E(c["hero"]["name"])}" width="860" height="1072" loading="eager" fetchpriority="high">
+        </picture>
         <div class="portrait-plate">
           <strong>{E(c["hero"]["name"])}</strong>
           <span>{E(c["hero"]["plateRole"])} · Giza, Egypt</span>
@@ -386,10 +413,10 @@ def render(lang: str) -> str:
         <a class="video-alt" href="{c["other"]}">{E(c["video"]["other"])} →</a>
       </div>
       <figure class="video-frame">
-        <video controls preload="none" playsinline poster="assets/video/poster-{lang}.jpg">
-          <source src="assets/video/intro-{lang}.mp4" type="video/mp4">
+        <video controls preload="none" playsinline poster="assets/video/poster-{vid_lang}.jpg">
+          <source src="assets/video/intro-{vid_lang}.mp4" type="video/mp4">
         </video>
-        <figcaption>{E(c["video"]["caption"])}</figcaption>
+        <figcaption>{E(c["video"]["caption"])}{vid_note}</figcaption>
       </figure>
     </div>
   </section>
@@ -459,9 +486,9 @@ def render(lang: str) -> str:
       </div>
       <div class="grid-4">{proof_cards}</div>
       <p class="proof-platforms-label">{E(c["proof"]["platformsLabel"])}</p>
-      <div class="proof-platforms">{proof_platforms}</div>
+      {marquee_one}
       <p class="proof-platforms-label">{E(c["proof"]["toolsLabel"])}</p>
-      <div class="proof-platforms">{proof_tools}</div>
+      {marquee_two}
     </div>
   </section>
 
@@ -556,7 +583,10 @@ def render(lang: str) -> str:
           <div class="skills">{skills}</div>
         </div>
         <aside class="cv-card">
-          <img class="about-photo" src="assets/about-photo.jpg" alt="{E(c["hero"]["name"])}" width="600" height="600" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="assets/about-photo-300.webp 300w, assets/about-photo-600.webp 600w" sizes="(max-width: 780px) 60vw, 280px">
+            <img class="about-photo" src="assets/about-photo.jpg" alt="{E(c["hero"]["name"])}" width="600" height="600" loading="lazy">
+          </picture>
           <h3>{E(c["about"]["cvTitle"])}</h3>
           {cv_slots}
           <h3 style="margin-top:20px">{E(c["about"]["langTitle"])}</h3>
@@ -657,4 +687,78 @@ def render(lang: str) -> str:
     '<xhtml:link rel="alternate" hreflang="x-default" href="' + BASE + '"/></url>\n'
     '</urlset>\n', encoding="utf-8")
 (ROOT / "llms.txt").write_text(LLMS, encoding="utf-8")
+# ---- service worker: generated, so the cache list and version can never drift ----
+import hashlib
+
+SHELL = [
+    "/", "/ar.html", "/tokens.css", "/styles.css", "/app.js", "/manifest.json",
+    "/assets/logo.svg", "/assets/portrait-860.webp", "/assets/portrait.jpg",
+    "/assets/icon-192.png", "/assets/icon-512.png", "/assets/programs.json",
+    "/assets/fonts/readex-pro-arabic.woff2", "/assets/fonts/readex-pro-latin.woff2",
+]
+
+_digest = hashlib.sha256()
+for _path in SHELL:
+    _f = ROOT / ("index.html" if _path == "/" else _path.lstrip("/"))
+    if _f.exists():
+        _digest.update(_f.read_bytes())
+VERSION = _digest.hexdigest()[:10]
+
+SW = """const CACHE = 'ahmed-site-%(version)s';
+const SHELL = %(shell)s;
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  // Pages: network first, so a new build is visible immediately.
+  if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
+    e.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(req).then((hit) => hit || caches.match('/')))
+    );
+    return;
+  }
+
+  // Assets: serve the cached copy, refresh it in the background.
+  e.respondWith(
+    caches.match(req).then((hit) => {
+      const net = fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => hit);
+      return hit || net;
+    })
+  );
+});
+""" % {"version": VERSION, "shell": "[" + ", ".join("'%s'" % p for p in SHELL) + "]"}
+
+(ROOT / "sw.js").write_text(SW, encoding="utf-8")
+print("wrote sw.js cache", VERSION)
 print("wrote index.html", len(render("en")), "ar.html", len(render("ar")))
