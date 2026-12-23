@@ -1,6 +1,26 @@
 # -*- coding: utf-8 -*-
 WA = "https://wa.me/201012025650"
 EMAIL = "ahmedmokireldin@gmail.com"
+# Where each language's intro video lives. Set a URL here and the build uses it
+# instead of the file in the repo; leave it empty to serve assets/video/intro-<lang>.mp4.
+# This is the only place to change when the Arabic cut is ready.
+VIDEO_SRC = {"en": "", "ar": ""}
+
+# The voice on the site has a name and a fixed framing, in both languages.
+# Change it here and every voice player, note and future Arabic audio follows.
+VOICE_PERSONA = {
+    "en": {
+        "name": "Lara",
+        "line": "Voice: {name} — Ahmed's assistant, with a voice customised for Ahmed El Sayed.",
+        "aria": "Listen to this service explained in {name}'s voice, Ahmed's assistant",
+    },
+    "ar": {
+        "name": "لارا",
+        "line": "الصوت: {name} — مساعدة أحمد، بصوت مخصص لأحمد السيد.",
+        "aria": "اسمع شرح الخدمة بصوت {name}، مساعدة أحمد",
+    },
+}
+
 LINKS = {
     "linkedin": "https://www.linkedin.com/in/ahmed-mo-kireldin",
     "youtube": "https://youtube.com/@ahmedmokireldin",
@@ -609,6 +629,8 @@ SOCIAL = [
 PROG = {
  "en": {
    "eyebrow": "Programs & funding",
+   "creditsLabel": "Credits these programs give",
+   "creditsNote": "Each amount is the figure the program publishes on its own page, checked on 23 December 2026. Tap a card to open that page.",
    "title": "Programs worth applying to",
    "lead": "Cloud credits, grants, accelerators and discounts — filtered by what they give and who they take. Open any one to see the facts, then ask me about it on WhatsApp.",
    "filters": ["All", "Credits", "Grants", "Accelerators"],
@@ -621,6 +643,8 @@ PROG = {
  },
  "ar": {
    "eyebrow": "برامج وتمويل",
+   "creditsLabel": "الاعتمادات اللي بتقدمها البرامج دي",
+   "creditsNote": "كل رقم هنا هو اللي البرنامج بينشره على صفحته، اتأكدت منه يوم 23 ديسمبر 2026. دوس على أي بطاقة تفتح صفحة البرنامج.",
    "title": "برامج تستاهل التقديم",
    "lead": "كرِدت سحابية ومنح ومسرعات وخصومات — مفلترة باللي بتقدمه ولمين. افتح أي برنامج تشوف الحقائق، وبعدها اسألني عنه على واتساب.",
    "filters": ["الكل", "كرِدت", "منح", "مسرعات"],
