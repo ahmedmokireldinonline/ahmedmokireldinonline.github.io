@@ -900,6 +900,7 @@ def render_project(lang, proj):
   </section>
 {gate_html}
 </main>
+<script defer src="{up}app.js"></script>
 <footer class="site-foot"><div class="wrap foot-inner">
   <span>© 2026 {E(c["hero"]["name"])}</span>
   <span class="foot-right"><a href="{home}">{E(c["proj_page"]["home"])}</a></span>
@@ -1012,7 +1013,9 @@ SHELL = [
     "/assets/fonts/readex-pro-arabic.woff2", "/assets/fonts/readex-pro-latin.woff2",
 ]
 
+SHELL_SALT = b"gate-2026-12-23"
 _digest = hashlib.sha256()
+_digest.update(SHELL_SALT)
 for _path in SHELL:
     _f = ROOT / ("index.html" if _path == "/" else _path.lstrip("/"))
     if _f.exists():
