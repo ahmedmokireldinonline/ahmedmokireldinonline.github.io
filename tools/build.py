@@ -11,7 +11,7 @@ import json, re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from content.copy import C, WA, EMAIL, LINKS, SOCIAL, VIDEO_SRC, VOICE_PERSONA, service_links
+from content.copy import C, WA, EMAIL, LINKS, SOCIAL, VIDEO_SRC, VOICE_PERSONA, service_links, DL_GATE, GATE_COPY
 from content.projects import PROJECTS
 from tools.brands import BRANDS
 
@@ -356,7 +356,7 @@ def render(lang: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://docs.google.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{E(c["title"])}</title>
 <meta name="description" content="{E(c["desc"])}">
@@ -768,9 +768,33 @@ def render_project(lang, proj):
 
     dl = proj.get("download")
     dl_html = ""
+    gate_html = ""
     if dl:
-        dl_html = ('<a class="btn btn-primary btn-dl" href="%s" rel="noopener">%s<span>%s</span></a>'
-                   % (E(dl["url"]), brand_svg(dl["brand"], 18), E(dl["label"][lang])))
+        g = GATE_COPY[lang]
+        # The button opens the request form. No file link is written into the page.
+        dl_html = ('<button type="button" class="btn btn-primary btn-dl" data-gate-open data-app="%s">%s<span>%s</span></button>'
+                   % (E(proj["name"][lang] if isinstance(proj["name"], dict) else proj["name"]),
+                      brand_svg(dl["brand"], 18), E(g["button"])))
+        gate_html = """
+<div class="gate" id="dlGate" hidden>
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <button type="button" class="gate-x" data-gate-close aria-label="{close}">×</button>
+    <h2 id="gateTitle">{title}</h2>
+    <p>{lead}</p>
+    <form id="gateForm" data-app="{app}" data-action="{action}" data-e-app="{e_app}" data-e-name="{e_name}" data-e-email="{e_email}" data-wa="{wa}" data-lang="{lang}">
+      <label>{nameLabel}<input name="gname" type="text" autocomplete="name" required maxlength="80"></label>
+      <label>{emailLabel}<input name="gemail" type="email" autocomplete="email" required maxlength="120"></label>
+      <button class="btn btn-primary" type="submit">{submit}</button>
+    </form>
+    <p class="gate-done" id="gateDone" hidden>{done}</p>
+    <a class="gate-wa" id="gateWa" href="{wa}" target="_blank" rel="noopener">{waLabel}</a>
+  </div>
+</div>""".format(close=E(g["close"]), title=E(g["title"]), lead=E(g["lead"]),
+                 app=E(proj["name"][lang] if isinstance(proj["name"], dict) else proj["name"]),
+                 action=DL_GATE["action"], e_app=DL_GATE["entries"]["app"], e_name=DL_GATE["entries"]["name"],
+                 e_email=DL_GATE["entries"]["email"], wa=WA, lang=lang,
+                 nameLabel=E(g["name"]), emailLabel=E(g["email"]), submit=E(g["submit"]),
+                 done=E(g["done"]), waLabel=E(g["wa"]))
 
     ld = {
         "@context": "https://schema.org",
@@ -793,7 +817,7 @@ def render_project(lang, proj):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://docs.google.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{E(title)}</title>
 <meta name="description" content="{E(proj["problem"][lang][:150])}">
@@ -874,6 +898,7 @@ def render_project(lang, proj):
       <a class="btn" href="{proj["link"]}" target="_blank" rel="noopener">{E(c["proj_page"]["repo"])}</a>
     </div>
   </section>
+{gate_html}
 </main>
 <footer class="site-foot"><div class="wrap foot-inner">
   <span>© 2026 {E(c["hero"]["name"])}</span>
@@ -900,7 +925,7 @@ def render_work_index(lang):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://docs.google.com">
 <title>{E(c["proj_page"]["allWork"])} — {E(c["brandName"])}</title>
 <meta name="description" content="{E(c["proj_page"]["workLead"])}">
 <link rel="canonical" href="{BASE}{"ar/work/" if ar else "work/"}">
