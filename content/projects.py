@@ -66,7 +66,8 @@ PROJECTS = [
             ("07-deals", {"en": "Deals", "ar": "الصفقات"}),
             ("13-home-dark", {"en": "Home, dark theme", "ar": "الرئيسية، الوضع الليلي"}),
         ],
-        "link": "https://github.com/ahmedmokireldinonline/safqa",
+        "video": {"en": "assets/projects/safqa/video-en.mp4", "ar": "assets/projects/safqa/video-ar.mp4", "poster": "assets/projects/safqa/01-home.webp"},
+    "link": "https://github.com/ahmedmokireldinonline/safqa",
         "cta": {"en": "Ask for a licensed copy", "ar": "اطلب نسخة بترخيص"},
     },
     {

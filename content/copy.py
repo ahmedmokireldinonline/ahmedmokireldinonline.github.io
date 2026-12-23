@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 WA = "https://wa.me/201012025650"
 EMAIL = "ahmedmokireldin@gmail.com"
@@ -704,6 +705,7 @@ PROJ_PAGE = {
         "screens": "Screens", "permissions": "Permissions it asks for",
         "package": "Package", "version": "Version", "released": "Released", "requires": "Requires",
         "repo": "Open the repository",
+        "videoTitle": "Watch it", "videoLead": "A walk through the app, on its own screens.",
     },
     "ar": {
         "allWork": "أعمالي", "home": "الرئيسية", "workLead": "صفحة لكل منتج: ليه معمول، بيعمل إيه، وإزاي تحصل عليه. كل حاجة هنا من المنتج نفسه.",
@@ -711,6 +713,7 @@ PROJ_PAGE = {
         "screens": "شاشات", "permissions": "الصلاحيات اللي بيطلبها",
         "package": "اسم الحزمة", "version": "الإصدار", "released": "تاريخ الإصدار", "requires": "بيحتاج",
         "repo": "افتح المستودع",
+        "videoTitle": "شاهده", "videoLead": "جولة في التطبيق على شاشاته الحقيقية.",
     },
 }
 for _l in ("en", "ar"):
