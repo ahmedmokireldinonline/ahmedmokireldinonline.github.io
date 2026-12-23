@@ -1,9 +1,5 @@
-const CACHE = 'ahmed-site-v2';
-const SHELL = [
-  '/', '/ar.html', '/styles.css', '/app.js', '/manifest.json',
-  '/assets/logo.svg', '/assets/portrait.jpg', '/assets/icon-192.png', '/assets/icon-512.png',
-  '/assets/programs.json', '/assets/testimonials.json'
-];
+const CACHE = 'ahmed-site-5fdb6dccc2';
+const SHELL = ['/', '/ar.html', '/tokens.css', '/styles.css', '/app.js', '/manifest.json', '/assets/logo.svg', '/assets/portrait-860.webp', '/assets/portrait.jpg', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/programs.json', '/assets/fonts/readex-pro-arabic.woff2', '/assets/fonts/readex-pro-latin.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -27,7 +23,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // Pages: always try the network first so a new build shows up immediately.
+  // Pages: network first, so a new build is visible immediately.
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     e.respondWith(
       fetch(req)
