@@ -325,3 +325,25 @@ a.work-card:hover h3 svg{color:var(--red)}
   .lang{padding:7px 10px;font-size:12.5px}
   .nav-toggle{padding:7px 9px;font-size:14px}
 }
+
+/* social row: official marks in their brand colours on light chips */
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.soc{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:8px 12px 8px 9px;min-height:44px;box-shadow:0 1px 0 rgba(0,0,0,.04);transition:transform .16s,box-shadow .16s}
+.soc:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(0,0,0,.35)}
+.soc-ico{display:grid;place-items:center;width:26px;height:26px;flex:none}
+.soc-name{font-size:13px;font-weight:700;color:#0d2444}
+@media (max-width:520px){.soc-name{display:none}.soc{padding:10px;min-width:44px;justify-content:center}}
+
+/* WhatsApp action button */
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;border-radius:12px;padding:9px 14px;font-weight:700;font-size:14px;min-height:40px;transition:transform .16s,background .16s}
+.wa-btn:hover{background:#1eb85a;transform:translateY(-1px)}
+.wa-btn-sm{padding:7px 11px;font-size:12.5px;min-height:34px;border-radius:10px}
+.contact-line .wa-btn{margin-inline-start:auto}
+.foot-right{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* header fit: never wrap nav labels or the WhatsApp button */
+.nav a{white-space:nowrap}
+.head-actions .btn-sm{white-space:nowrap}
+.brand-text strong{white-space:nowrap}
+@media (max-width:1180px){.nav a{padding:8px 9px;font-size:13px}.brand-text span{display:none}}
+@media (max-width:1000px){.nav a{padding:7px 7px;font-size:12.5px}}
