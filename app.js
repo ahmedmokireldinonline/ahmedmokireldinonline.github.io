@@ -217,3 +217,41 @@
     });
   }).catch(function () {});
 })();
+
+/* ---------- PWA: service worker + install ---------- */
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+  var lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  var deferred = null;
+  var banner = document.createElement('div');
+  banner.className = 'install-banner';
+  banner.setAttribute('role', 'dialog');
+  banner.innerHTML = '<div class="ib-text"><strong></strong><span></span></div><div class="ib-actions"><button type="button" class="btn btn-primary btn-sm ib-yes"></button><button type="button" class="ib-no" aria-label="close">✕</button></div>';
+  var T = lang === 'ar'
+    ? { title: 'ثبّت الموقع كتطبيق', body: 'افتحه من الشاشة الرئيسية زي أي تطبيق.', yes: 'تثبيت', ios: 'على iPhone: زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".', no: 'مش دلوقتي' }
+    : { title: 'Install this site as an app', body: 'Open it from your home screen like any other app.', yes: 'Install', ios: 'On iPhone: tap Share, then "Add to Home Screen".', no: 'Not now' };
+  var dismissed = false;
+  try { dismissed = localStorage.getItem('installDismissed') === '1'; } catch (e) {}
+  function show(ios) {
+    if (dismissed || document.querySelector('.install-banner')) return;
+    banner.querySelector('strong').textContent = T.title;
+    banner.querySelector('span').textContent = ios ? T.ios : T.body;
+    banner.querySelector('.ib-yes').textContent = ios ? T.no : T.yes;
+    if (ios) banner.querySelector('.ib-yes').style.display = 'none';
+    document.body.appendChild(banner);
+    banner.querySelector('.ib-no').addEventListener('click', function () { banner.remove(); try { localStorage.setItem('installDismissed', '1'); } catch (e) {} });
+    var yes = banner.querySelector('.ib-yes');
+    if (!ios) yes.addEventListener('click', function () {
+      if (deferred) { deferred.prompt(); deferred = null; }
+      banner.remove();
+    });
+  }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; setTimeout(function () { show(false); }, 4000); });
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (isIOS && !standalone) setTimeout(function () { show(true); }, 6000);
+})();

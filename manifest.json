@@ -1,0 +1,23 @@
+{
+  "name": "Ahmed El Sayed — Growth systems & AI automation",
+  "short_name": "Ahmed El Sayed",
+  "description": "Services, software, data and the Academic Startup 2027 programme.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#061123",
+  "theme_color": "#061123",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Services", "url": "/#services" },
+    { "name": "Programs", "url": "/#programs" },
+    { "name": "Contact", "url": "/#contact" }
+  ]
+}
