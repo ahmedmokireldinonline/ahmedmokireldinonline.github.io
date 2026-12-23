@@ -259,3 +259,45 @@ a.work-card:hover h3 svg{color:var(--red)}
   .reveal{opacity:1;transform:none;transition:none}
   .hero-inner>*{animation:none}
 }
+
+/* per-service CTA */
+.svc-cta{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--red)}
+.svc-cta:hover{text-decoration:underline}
+
+/* CTA strip */
+.cta-strip{background:var(--navy-900);color:#fff;padding-block:32px;border-block:1px solid rgba(255,255,255,.1)}
+.cta-strip-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.cta-strip h2{color:#fff;font-size:21px;letter-spacing:-.01em}
+.cta-strip p{color:#b9c8dd;font-size:15px;margin-top:4px;max-width:46em}
+
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:840px}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.faq-item summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";color:var(--red);font-weight:700;font-size:18px;line-height:1}
+.faq-item[open] summary::after{content:"\2013"}
+.faq-item p{margin-top:10px;font-size:14.5px;color:var(--body)}
+
+/* phone first screen: identity strip above the headline */
+@media (max-width:860px){
+  .hero-inner{display:flex;flex-direction:column-reverse;gap:20px}
+  .portrait-card{display:flex;align-items:center;gap:12px;padding:8px;border-radius:18px;max-width:none}
+  .portrait-card img{width:64px;height:64px;aspect-ratio:1;border-radius:12px;object-position:50% 20%}
+  .portrait-plate{margin:0;border:0;padding:0}
+  .portrait-plate strong{font-size:14px}
+  .portrait-plate span{font-size:11.5px}
+  .hero .lead{font-size:16px}
+  .hero h1{font-size:31px;margin:12px 0 6px}
+  .hero .role{font-size:15.5px;margin-bottom:10px}
+  .hero-inner{padding-block:22px 34px}
+  .hero-actions{margin-top:18px}
+  .hero-meta{margin-top:14px}
+  .hero .lead{line-height:1.65}
+}
+
+/* packages */
+.pkg{display:flex;flex-direction:column;gap:8px}
+.pkg h3{font-size:17px}
+.pkg p{font-size:14.5px;color:var(--body)}
+.pkg .svc-cta{margin-top:auto;padding-top:8px}
