@@ -185,7 +185,7 @@ PROJECTS = [
         "version": "0.1 (versionCode 1)",
         "released": "22 December 2026",
         "requires": "Android 5.0 (API 21) or newer",
-        "status": {"en": "Early build, 0.1. The APK is sent on request.", "ar": "إصدار مبكر 0.1. الـ APK بيتبعت بعد الطلب."},
+        "status": {"en": "Early build, 0.1. Ask and Ahmed sends the build.", "ar": "إصدار مبكر 0.1. اطلب وأحمد يبعتلك النسخة."},
         "problem": {
             "en": "A small arcade game for the spare minute: one thumb, tap to start, tap to switch ring and keep "
                   "the run alive. A best score is kept, with a second chance and a share button.",
@@ -211,8 +211,9 @@ PROJECTS = [
                    "خيارات إزالة الإعلانات واستعادة الشراء مجرد أماكن محفوظة في 0.1."],
         },
         "shots": [],
-        "download": {"url": "",  # the APK is not public: the gate button collects the request instead
-                      "brand": "android", "label": {"en": "Download the APK (4.8 MB)", "ar": "نزّل الـ APK (4.8 ميجا)"}},
+        # No file exists to hand out right now, so there is no download button:
+        # the request form is only shown once there is something to send.
+        "download": None,
         "link": "https://github.com/ahmedmokireldinonline/madar",
         "cta": {"en": "Ask about MADAR", "ar": "اسأل عن مدار"},
     },
