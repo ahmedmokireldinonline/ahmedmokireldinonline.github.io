@@ -449,3 +449,30 @@ input,textarea,select{font-size:16px;min-height:44px}
 .voice-persona{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:9px 15px;
   background:#fff;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;color:var(--ink)}
 .vp-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+
+/* project pages */
+.head-nav{display:flex;gap:16px;margin-inline-start:auto;align-items:center}
+.head-nav a{color:#dbe6f5;font-size:13.5px;font-weight:700}
+.head-nav a:hover{color:#fff}
+.proj-hero{padding-block:44px 8px}
+.proj-hero h1{font-size:clamp(30px,5vw,46px);margin-block:10px 14px}
+.proj-hero .plat{margin:0 0 14px;border:0;padding:0}
+.proj-status{font-size:14px;color:var(--muted);font-weight:700}
+.btn-dl{gap:10px;margin-top:16px}
+.btn-dl svg{display:block}
+.proj-two{display:grid;grid-template-columns:1.5fr 1fr;gap:34px;align-items:start}
+.proj-two h2{font-size:19px;margin-block:0 8px}
+.proj-two h2 + p{margin-bottom:22px}
+.specs{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
+.specs dt{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.specs dd{margin:0;font-size:14px;font-weight:700;color:var(--ink)}
+.ticks{display:grid;gap:10px}
+.ticks li{position:relative;padding-inline-start:26px;font-size:15px;color:var(--body)}
+.ticks li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:12px;height:7px;border-inline-start:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:22px}
+.shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;text-align:center}
+.shot img{width:100%;height:auto;border-radius:10px}
+.shot figcaption{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:8px}
+.proj-cta{display:flex;gap:12px;flex-wrap:wrap}
+.work-grid{margin-top:26px}
+@media (max-width:780px){.proj-two{grid-template-columns:1fr;gap:22px}.head-nav{gap:10px}.head-nav a{font-size:12.5px}}
