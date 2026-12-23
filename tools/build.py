@@ -60,7 +60,8 @@ BRAND_COLORS = {
     "telegram": "#26A5E4", "whatsapp": "#25D366", "linkedin": "#0A66C2",
     "tiktok": "#000000", "youtube": "#FF0000",
     "shopify": "#7AB55C", "n8n": "#EA4B71", "make": "#6D00CC",
-    "clickup": "#7B68EE", "openai": "#0A0A0A", "android": "#3DDC84",
+    "clickup": "#7B68EE", "openai": "#0A0A0A", "perplexity": "#1FB8CD",
+    "supabase": "#3FCF8E", "reddit": "#FF4500", "android": "#3DDC84",
     "googlechrome": "#4285F4", "meta": "#0866FF",
 }
 _BRAND_CACHE = {}
@@ -291,8 +292,13 @@ def render(lang: str) -> str:
     proof_cards = "".join('<article class="card"><h3>' + E(t) + '</h3><p>' + E(d) + '</p></article>' for t, d in c["proof"]["items"])
     def marquee(items):
         """A seamless loop: the same chips twice, the second copy hidden from assistive tech."""
+        def mark(k):
+            if k.startswith("img:"):
+                return '<img class="mq-logo" src="%s" alt="" width="30" height="30" loading="lazy">' % k[4:]
+            return brand_svg(k, 30)
+
         chips = "".join(
-            '<span class="mq-item">%s<span class="mq-name">%s</span></span>' % (brand_svg(k, 18), E(label))
+            '<span class="mq-item">%s<span class="mq-name">%s</span></span>' % (mark(k), E(label))
             for k, label in items)
         return ('<div class="marquee">'
                 '<div class="marquee-track">%s<span class="mq-dup" aria-hidden="true">%s</span></div>'
