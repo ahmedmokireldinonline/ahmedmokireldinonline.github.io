@@ -353,3 +353,53 @@ a.work-card:hover h3 svg{color:var(--red)}
 .brand-mark::after{content:none}
 .foot-brand{display:inline-flex;align-items:center;gap:9px}
 .foot-brand img{border-radius:6px;opacity:.9}
+
+/* programs */
+.prog-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-bottom:18px}
+.prog-filters{display:flex;flex-wrap:wrap;gap:8px}
+.prog-chip{font-family:var(--font);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--navy-800);cursor:pointer}
+.prog-chip[aria-pressed="true"]{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.prog-count{font-size:13px;color:var(--muted);font-weight:600}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.prog-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.prog-grid{grid-template-columns:1fr}}
+.prog-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:start;font-family:var(--font);cursor:pointer;transition:transform .16s,box-shadow .16s,border-color .16s;display:flex;flex-direction:column;gap:7px}
+.prog-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfdcee}
+.prog-card h3{font-size:15.5px;line-height:1.3}
+.prog-card .p-prov{font-size:12.5px;color:var(--muted);font-weight:600}
+.prog-card .p-fund{font-size:13px;color:var(--body)}
+.prog-card .p-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.prog-card .p-tag{font-size:11px;font-weight:700;background:var(--sand);color:var(--navy-700);border-radius:999px;padding:3px 8px}
+.prog-card .p-flag{font-size:14px}
+dialog.prog-panel{border:0;border-radius:20px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--white);box-shadow:0 30px 80px -30px rgba(6,17,35,.6)}
+dialog.prog-panel::backdrop{background:rgba(6,17,35,.55)}
+.prog-panel-inner{padding:24px}
+.prog-panel-inner h3{font-size:20px;margin-bottom:4px}
+.prog-panel-inner .pp-prov{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.prog-panel-inner dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0 0 18px}
+.prog-panel-inner dt{font-size:12.5px;font-weight:700;color:var(--navy-800);white-space:nowrap}
+.prog-panel-inner dd{margin:0;font-size:14px;color:var(--body)}
+.prog-panel-inner .pp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.prog-panel-inner .pp-close{background:var(--sand);border:1px solid var(--line);color:var(--navy-800);border-radius:10px;padding:10px 14px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:var(--font)}
+
+/* testimonials (only rendered when real data exists) */
+.testi-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.testi-track::-webkit-scrollbar{display:none}
+.testi-card{flex:0 0 340px;scroll-snap-align:start;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0;display:flex;flex-direction:column;gap:14px}
+.testi-card blockquote{margin:0;font-size:15px;color:var(--body);line-height:1.7}
+.testi-card figcaption{display:flex;align-items:center;gap:10px;margin-top:auto}
+.testi-card img{border-radius:50%;object-fit:cover}
+.testi-card strong{display:block;font-size:14px;color:var(--ink)}
+.testi-card small{color:var(--muted);font-size:12.5px}
+@media (max-width:600px){.testi-card{flex:0 0 84%}}
+
+/* service-keyed testimonial */
+.svc-quote{margin:12px 0 0;padding:12px 14px;background:var(--sand);border-inline-start:3px solid var(--teal);border-radius:10px}
+.svc-quote blockquote{margin:0 0 8px;font-size:13.5px;color:var(--body);line-height:1.6}
+.svc-quote figcaption{display:flex;align-items:center;gap:8px}
+.svc-quote img{border-radius:50%;object-fit:cover}
+.svc-quote strong{font-size:12.5px;color:var(--ink);display:block}
+.svc-quote small{font-size:11.5px;color:var(--muted)}
+
+/* about photo */
+.about-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--sand);margin-bottom:14px;display:block}

@@ -107,3 +107,113 @@
     window.open(url, '_blank', 'noopener');
   });
 })();
+
+/* ---------- programs / funding grid ---------- */
+(function () {
+  var grid = document.getElementById('progGrid');
+  if (!grid) return;
+  var lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  var filtersBox = document.getElementById('progFilters');
+  var countEl = document.getElementById('progCount');
+  var panel = document.getElementById('progPanel');
+  var body = document.getElementById('progPanelBody');
+  var WA = 'https://wa.me/201012025650';
+  var L = lang === 'ar'
+    ? { provider:'الجهة', funding:'اللي بتاخده', deadline:'الموعد / الحالة', stage:'لمين', verified:'آخر تحقق', cta:'اسأل عن البرنامج', close:'إغلاق', count:'برنامج', msg:function(n){return 'مرحباً أحمد، عايز أسأل عن برنامج ' + n + ' ومناسبه لمرحلتي.';} }
+    : { provider:'Provider', funding:'What you get', deadline:'Deadline / status', stage:'Who it is for', verified:'Last verified', cta:'Ask about this program', close:'Close', count:'programs', msg:function(n){return 'Hi Ahmed, I want to ask about the ' + n + ' program and whether it fits my stage.';} };
+  var FLAGS = { 'Global':'🌍','China':'🇨🇳','Ukraine':'🇺🇦','India':'🇮🇳','France':'🇫🇷','Singapore':'🇸🇬','Chile / Global founders':'🇨🇱','Ontario, Canada':'🇨🇦','United Kingdom':'🇬🇧','United States':'🇺🇸','UAE':'🇦🇪','Saudi Arabia':'🇸🇦','Egypt':'🇪🇬','Germany':'🇩🇪','Europe':'🇪🇺' };
+  var all = [], active = 'all';
+
+  function bucket(p) {
+    var t = (p.type || '').toLowerCase();
+    if (t.indexOf('grant') === 0 || t === 'grant') return 'grants';
+    if (t.indexOf('acceler') > -1) return 'accelerators';
+    return 'credits';
+  }
+  function flag(region) {
+    for (var k in FLAGS) { if (region && region.indexOf(k) > -1) return FLAGS[k]; }
+    return '🌐';
+  }
+  function card(p) {
+    var el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'prog-card';
+    el.innerHTML = '<h3></h3><div class="p-prov"></div><div class="p-fund"></div><div class="p-meta"><span class="p-tag"><span class="p-flag"></span> <span class="p-reg"></span></span><span class="p-tag p-type"></span></div>';
+    el.querySelector('h3').textContent = p.name || '';
+    el.querySelector('.p-prov').textContent = p.provider || '';
+    el.querySelector('.p-fund').textContent = p.funding || '';
+    el.querySelector('.p-flag').textContent = flag(p.region);
+    el.querySelector('.p-reg').textContent = p.region || '';
+    el.querySelector('.p-type').textContent = p.type || '';
+    el.addEventListener('click', function () { open(p); });
+    return el;
+  }
+  function open(p) {
+    body.innerHTML = '';
+    var h = document.createElement('h3'); h.textContent = p.name || ''; body.appendChild(h);
+    var prov = document.createElement('div'); prov.className = 'pp-prov'; prov.textContent = p.provider || ''; body.appendChild(prov);
+    var dl = document.createElement('dl');
+    [[L.funding, p.funding], [L.deadline, p.deadline], [L.stage, p.stage], [L.provider, p.provider], [L.verified, p.verified]].forEach(function (row) {
+      if (!row[1]) return;
+      var dt = document.createElement('dt'); dt.textContent = row[0];
+      var dd = document.createElement('dd'); dd.textContent = row[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    body.appendChild(dl);
+    var acts = document.createElement('div'); acts.className = 'pp-actions';
+    var wa = document.createElement('a');
+    wa.className = 'wa-btn'; wa.href = WA + '?text=' + encodeURIComponent(L.msg(p.name || ''));
+    wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = L.cta;
+    var close = document.createElement('button'); close.type = 'button'; close.className = 'pp-close'; close.textContent = L.close;
+    close.addEventListener('click', function () { panel.close(); });
+    acts.appendChild(wa); acts.appendChild(close); body.appendChild(acts);
+    if (typeof panel.showModal === 'function') { panel.showModal(); } else { panel.setAttribute('open', ''); }
+  }
+  function render() {
+    grid.innerHTML = '';
+    var list = all.filter(function (p) { return active === 'all' || bucket(p) === active; });
+    list.forEach(function (p) { grid.appendChild(card(p)); });
+    if (countEl) countEl.textContent = list.length + ' ' + L.count;
+  }
+  if (filtersBox) {
+    var chips = filtersBox.querySelectorAll('.prog-chip');
+    var keys = ['all', 'credits', 'grants', 'accelerators'];
+    chips.forEach(function (c, i) {
+      c.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      c.addEventListener('click', function () {
+        active = keys[i] || 'all';
+        chips.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        c.setAttribute('aria-pressed', 'true');
+        render();
+      });
+    });
+  }
+  fetch('assets/programs.json').then(function (r) { return r.json(); }).then(function (data) {
+    all = data || []; render();
+  }).catch(function () { if (countEl) countEl.textContent = ''; });
+})();
+
+/* ---------- testimonials: one per service, injected into that service card ---------- */
+(function () {
+  var FLAGS = { EG:'🇪🇬', SA:'🇸🇦', AE:'🇦🇪', KW:'🇰🇼', QA:'🇶🇦', US:'🇺🇸', GB:'🇬🇧', DE:'🇩🇪', FR:'🇫🇷', IN:'🇮🇳', JO:'🇯🇴', LB:'🇱🇧', MA:'🇲🇦', TN:'🇹🇳', DZ:'🇩🇿', IQ:'🇮🇶', SD:'🇸🇩', OM:'🇴🇲', BH:'🇧🇭', TR:'🇹🇷', CA:'🇨🇦', AU:'🇦🇺' };
+  fetch('assets/testimonials.json').then(function (r) { return r.json(); }).then(function (list) {
+    if (!Array.isArray(list) || !list.length) return;
+    list.forEach(function (t) {
+      if (!t || !t.service || !t.quote) return;
+      var card = document.getElementById('svc-' + t.service);
+      if (!card) return;
+      var fig = document.createElement('figure');
+      fig.className = 'svc-quote';
+      var q = document.createElement('blockquote'); q.textContent = '\u201C' + t.quote + '\u201D';
+      var cap = document.createElement('figcaption');
+      if (t.photo) { var img = document.createElement('img'); img.src = t.photo; img.alt = ''; img.width = 36; img.height = 36; cap.appendChild(img); }
+      var who = document.createElement('span');
+      who.innerHTML = '<strong></strong><small></small>';
+      who.querySelector('strong').textContent = t.name || '';
+      who.querySelector('small').textContent = (FLAGS[t.country] ? FLAGS[t.country] + ' ' : '') + (t.role || '');
+      cap.appendChild(who);
+      fig.appendChild(q); fig.appendChild(cap);
+      card.appendChild(fig);
+    });
+  }).catch(function () {});
+})();
