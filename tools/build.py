@@ -796,6 +796,10 @@ def render_project(lang, proj):
                  nameLabel=E(g["name"]), emailLabel=E(g["email"]), submit=E(g["submit"]),
                  done=E(g["done"]), waLabel=E(g["wa"]))
 
+    meta_rows = "".join(
+        "<dt>%s</dt><dd>%s</dd>" % (E(c["proj_page"][k]), E(proj[k]))
+        for k in ("package", "version", "released", "requires") if proj.get(k))
+
     ld = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
@@ -876,10 +880,7 @@ def render_project(lang, proj):
         <p>{E(proj["audience"][lang])}</p>
       </div>
       <dl class="specs">
-        <dt>{E(c["proj_page"]["package"])}</dt><dd>{E(proj["package"])}</dd>
-        <dt>{E(c["proj_page"]["version"])}</dt><dd>{E(proj["version"])}</dd>
-        <dt>{E(c["proj_page"]["released"])}</dt><dd>{E(proj["released"])}</dd>
-        <dt>{E(c["proj_page"]["requires"])}</dt><dd>{E(proj["requires"])}</dd>
+        {meta_rows}
       </dl>
     </div>
   </section>
