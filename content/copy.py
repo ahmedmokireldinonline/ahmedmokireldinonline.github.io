@@ -650,9 +650,9 @@ PROOF = {
      ("Platforms I work on", "Meta and TikTok ads, WhatsApp Business API, LinkedIn and ZoomInfo data, Shopify and Salla stores, Make and n8n."),
    ],
    "platformsLabel": "Official marks of the platforms in the work",
-   "toolsLabel": "Tools and products I build with",
+   "toolsLabel": "The platforms I build on",
    "row1": [("meta", "Meta"), ("tiktok", "TikTok"), ("linkedin", "LinkedIn"), ("whatsapp", "WhatsApp Business API"), ("shopify", "Shopify")],
-   "row2": [("make", "Make"), ("n8n", "n8n"), ("clickup", "ClickUp"), ("openai", "OpenAI"), ("android", "Android"), ("googlechrome", "Chrome extension")],
+   "row2": [("meta", "Meta Developer"), ("linkedin", "LinkedIn Developer"), ("reddit", "Reddit Developer"), ("supabase", "Supabase"), ("img:assets/brands/sendpulse.png", "SendPulse"), ("make", "Make"), ("n8n", "n8n"), ("clickup", "ClickUp"), ("perplexity", "Perplexity")],
  },
  "ar": {
    "eyebrow": "ليه أنا",
@@ -665,9 +665,9 @@ PROOF = {
      ("منصات بشتغل عليها", "إعلانات ميتا وتيك توك، واتساب بزنس API، بيانات لينكد إن وZoomInfo، متاجر شوبيفاي وسلة، وMake وn8n."),
    ],
    "platformsLabel": "العلامات الرسمية للمنصات اللي بشتغل عليها",
-   "toolsLabel": "أدوات ومنتجات ببني بيها",
+   "toolsLabel": "المنصات اللي ببني عليها",
    "row1": [("meta", "ميتا"), ("tiktok", "تيك توك"), ("linkedin", "لينكد إن"), ("whatsapp", "واتساب بزنس API"), ("shopify", "شوبيفاي")],
-   "row2": [("make", "Make"), ("n8n", "n8n"), ("clickup", "ClickUp"), ("openai", "OpenAI"), ("android", "أندرويد"), ("googlechrome", "إضافة كروم")],
+   "row2": [("meta", "Meta Developer"), ("linkedin", "LinkedIn Developer"), ("reddit", "Reddit Developer"), ("supabase", "Supabase"), ("img:assets/brands/sendpulse.png", "SendPulse"), ("make", "Make"), ("n8n", "n8n"), ("clickup", "ClickUp"), ("perplexity", "Perplexity")],
  },
 }
 for _l in ("en", "ar"):
