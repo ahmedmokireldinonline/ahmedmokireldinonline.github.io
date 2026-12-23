@@ -19,7 +19,7 @@
 Academic Startup 2027 — verified startup programme catalog, seven-stage learning path, investor directory, book libraries, SaaS toolkit, pitch and financial-model material. https://ahmedmokireldinonline.github.io/#academic
 
 ## Selected work
-Safqa (real-estate broker CRM, Android), Hisabaty (bank and InstaPay SMS to financial reports, Android), Call Book (contacts with caller name, Android), ID Extractor (comment and member ID collection), MADAR (arcade game, Android), ChatixPro Sender (WhatsApp sender, Windows), MarketScout (business data collection, desktop), PrintControl (print queue control, Windows), Data-Pro (internal data search), Hermes Agent (self-hosted multi-agent platform). Public code: https://github.com/ahmedmokireldinonline
+Safqa (real-estate broker CRM, Android), Hisabaty (bank and InstaPay SMS to financial reports, Android), Call Book (contacts with caller name, Android), ID Extractor (comment and member ID collection), MADAR (arcade game, Android), ChatixPro Sender (WhatsApp sender, Windows), MarketScout (business data collection, desktop), PrintControl (print queue control, Windows), Data-Pro (internal data search), Hermes Agent (self-hosted multi-agent platform). 
 
 ## Contact
 - WhatsApp: +20 101 202 5650 (https://wa.me/201012025650)

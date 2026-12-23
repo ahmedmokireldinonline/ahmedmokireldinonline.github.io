@@ -1,20 +1,57 @@
 # Ahmed El Sayed Mohammed Kireldin — official site
 
-Bilingual (Arabic / English) official personal site, published with GitHub Pages at
-https://ahmedmokireldinonline.github.io
+Bilingual (Arabic / English) official site, published with GitHub Pages at
+**https://ahmedmokireldinonline.github.io** — the only live host.
 
-## Files
-- index.html — English
-- ar.html — Arabic (RTL)
-- styles.css, app.js
-- assets/portrait.jpg, assets/mark.svg
-- assets/voice/en/ and assets/voice/ar/ — one voice note per service
+## How it is built
 
-## Voice notes
-Seven services, one file per language:
-01-ads.mp3, 02-data.mp3, 03-whatsapp.mp3, 04-automation.mp3, 05-ai.mp3, 06-software.mp3, 07-company.mp3
+The pages are generated. Edit the content, not the HTML.
 
-## Notes
-- Every fact on the site comes from his own builds, repos and briefs.
-- Work history and education are marked as slots until he supplies them.
-- Contact: WhatsApp +20 101 202 5650, ahmedmokireldin@gmail.com
+```
+content/copy.py         all copy, links and prices for both languages
+tools/build.py          renders index.html, ar.html, sitemap.xml, robots.txt, llms.txt
+tools/brands.py         official brand marks, inlined at build time
+tools/checks.py         the checks CI runs
+tools/known-issues.txt  accepted defects; this list may only shrink
+.github/workflows/ci.yml  rebuilds on every push and fails on drift or a new defect
+```
+
+```
+python3 tools/build.py     # regenerate the site
+python3 tools/checks.py    # links, anchors, duplicate ids, headings, images, EN/AR parity, contrast, guards
+```
+
+CI fails when a committed page differs from a fresh build, so the repository
+can always reproduce what is deployed.
+
+## Files served
+
+| Path | What it is |
+|---|---|
+| `index.html` | English page |
+| `ar.html` | Arabic page (RTL) |
+| `styles.css`, `app.js` | styling and behaviour (no framework) |
+| `manifest.json`, `sw.js` | PWA: installable, offline shell |
+| `assets/voice/{en,ar}/01-07-*.mp3` | one voice note per service, per language |
+| `assets/video/` | intro video and posters |
+| `assets/programs.json` | the verified programme catalogue |
+| `assets/testimonials.json` | empty until real, permitted quotes exist |
+| `sitemap.xml`, `robots.txt`, `llms.txt` | crawler and assistant metadata |
+
+## Rules the build enforces
+
+- No invented facts: no client names, quotes, statistics, certifications or prices that cannot be pointed at.
+- No GitHub links on the personal pages.
+- One internal phone number must never appear; `tools/checks.py` blocks it.
+- Both languages must have the same structure; the parity check fails on drift.
+- Every local reference must exist (this is how the missing Arabic intro video was caught).
+
+## Deploying
+
+Push to `main`. GitHub Pages serves the repository root, and the workflow
+verifies the build first. After a push, confirm the change on the live URL —
+a commit is not a deployment.
+
+## Contact
+
+WhatsApp +20 101 202 5650 · ahmedmokireldin@gmail.com · Giza, Egypt
