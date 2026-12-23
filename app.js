@@ -59,3 +59,30 @@
     });
   });
 })();
+
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = document.querySelectorAll('.sec-head, .card:not(.slider .card), .datarow, .acad-row, .acad-fact, .coverage');
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    targets.forEach(function (el) { el.classList.add('reveal'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  var slider = document.getElementById('workSlider');
+  document.querySelectorAll('.slider-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!slider) return;
+      var dir = parseInt(btn.getAttribute('data-dir'), 10) || 1;
+      var card = slider.querySelector('.card');
+      var step = card ? card.getBoundingClientRect().width + 16 : 320;
+      slider.scrollBy({ left: dir * step, behavior: 'smooth' });
+    });
+  });
+})();
