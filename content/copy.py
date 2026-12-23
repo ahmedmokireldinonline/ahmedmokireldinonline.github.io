@@ -651,7 +651,8 @@ PROOF = {
    ],
    "platformsLabel": "Official marks of the platforms in the work",
    "toolsLabel": "Tools and products I build with",
-   "tools": ["shopify", "n8n", "make", "clickup", "openai"],
+   "row1": [("meta", "Meta"), ("tiktok", "TikTok"), ("linkedin", "LinkedIn"), ("whatsapp", "WhatsApp Business API"), ("shopify", "Shopify")],
+   "row2": [("make", "Make"), ("n8n", "n8n"), ("clickup", "ClickUp"), ("openai", "OpenAI"), ("android", "Android"), ("googlechrome", "Chrome extension")],
  },
  "ar": {
    "eyebrow": "ليه أنا",
@@ -665,7 +666,8 @@ PROOF = {
    ],
    "platformsLabel": "العلامات الرسمية للمنصات اللي بشتغل عليها",
    "toolsLabel": "أدوات ومنتجات ببني بيها",
-   "tools": ["shopify", "n8n", "make", "clickup", "openai"],
+   "row1": [("meta", "ميتا"), ("tiktok", "تيك توك"), ("linkedin", "لينكد إن"), ("whatsapp", "واتساب بزنس API"), ("shopify", "شوبيفاي")],
+   "row2": [("make", "Make"), ("n8n", "n8n"), ("clickup", "ClickUp"), ("openai", "OpenAI"), ("android", "أندرويد"), ("googlechrome", "إضافة كروم")],
  },
 }
 for _l in ("en", "ar"):
