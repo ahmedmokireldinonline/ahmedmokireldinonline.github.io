@@ -11,7 +11,7 @@ import json, re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from content.copy import C, WA, EMAIL, LINKS, SOCIAL, service_links
+from content.copy import C, WA, EMAIL, LINKS, SOCIAL, VIDEO_SRC, VOICE_PERSONA, service_links
 from tools.brands import BRANDS
 
 BASE = "https://ahmedmokireldinonline.github.io/"
@@ -61,7 +61,9 @@ BRAND_COLORS = {
     "tiktok": "#000000", "youtube": "#FF0000",
     "shopify": "#7AB55C", "n8n": "#EA4B71", "make": "#6D00CC",
     "clickup": "#7B68EE", "openai": "#0A0A0A", "perplexity": "#1FB8CD",
-    "supabase": "#3FCF8E", "reddit": "#FF4500", "android": "#3DDC84",
+    "supabase": "#3FCF8E", "reddit": "#FF4500", "cloudflare": "#F38020",
+    "mongodb": "#47A248", "vercel": "#000000", "deepgram": "#13EF93",
+    "google": "#4285F4", "amazon": "#FF9900", "android": "#3DDC84",
     "googlechrome": "#4285F4", "meta": "#0866FF",
 }
 _BRAND_CACHE = {}
@@ -182,6 +184,10 @@ def render(lang: str) -> str:
         </article>''' for n, t, d in c["what"]["items"]
     )
 
+    _vp = VOICE_PERSONA[lang]
+    voice_line = _vp["line"].format(name=_vp["name"])
+    voice_aria = _vp["aria"].format(name=_vp["name"])
+
     svc_links = service_links(lang)
     svc_cards = []
     for i, (sid, num, title, body, feats, note) in enumerate(c["services"]["items"], start=1):
@@ -195,7 +201,7 @@ def render(lang: str) -> str:
           {note_html}
           <a class="svc-cta" href="{svc_links[sid]}" target="_blank" rel="noopener">{E(c["cta"]["servicesCta"])} <span aria-hidden="true">→</span></a>
           <div class="voice" data-audio="{audio}">
-            <button class="voice-btn" type="button" aria-label="{E(c["services"]["voiceAria"])}: {E(title)}">
+            <button class="voice-btn" type="button" aria-label="{E(voice_aria)}: {E(title)}">
               {PLAY}<span>{E(c["services"]["voiceLabel"])}</span>
             </button>
             <div class="voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -306,6 +312,23 @@ def render(lang: str) -> str:
 
     marquee_one = marquee(c["proof"]["row1"])
     marquee_two = marquee(c["proof"]["row2"])
+    import json as _json
+    _credits = _json.loads((ROOT / "assets" / "credits.json").read_text(encoding="utf-8"))
+
+    def credit_chips():
+        out = []
+        for c_ in _credits:
+            icon = c_["icon"]
+            mark = ('<img class="mq-logo" src="%s" alt="" width="30" height="30" loading="lazy">' % icon[4:]
+                    if icon.startswith("img:") else brand_svg(icon, 30))
+            out.append('<a class="mq-item mq-credit" href="%s" target="_blank" rel="noopener" title="%s">%s'
+                       '<span class="mq-name">%s<small>%s</small></span></a>'
+                       % (c_["source"], E(c_["note"]), mark, E(c_["name"]), E(c_["amount"])))
+        chips = "".join(out)
+        return ('<div class="marquee marquee-credits"><div class="marquee-track">%s'
+                '<span class="mq-dup" aria-hidden="true">%s</span></div></div>') % (chips, chips)
+
+    credits_row = credit_chips()
     prog_filters = "".join('<button type="button" class="prog-chip" data-f="%s">%s</button>' % (E(f), E(f)) for f in c["prog"]["filters"])
     re_cards = "".join('<article class="card"><h3>' + E(t) + '</h3><p>' + E(d) + '</p></article>' for t, d in c["re"]["items"])
     store_cards = "".join('<article class="card"><h3>' + E(n) + '</h3><p>' + E(d) + '</p></article>' for n, d in c["store"]["items"])
@@ -319,7 +342,8 @@ def render(lang: str) -> str:
     ld = json.dumps(jsonld(lang), ensure_ascii=False, indent=1)
     coverage_chips = "".join(f'<span class="cov">{E(x)}</span>' for x in c["data"]["coverage"])
     # never point a <source> at a file that is not in the repo (the Arabic video is still pending)
-    vid_lang = "ar" if (ROOT / "assets" / "video" / "intro-ar.mp4").exists() else "en"
+    vid_lang = "ar" if ((ROOT / "assets" / "video" / "intro-ar.mp4").exists() or VIDEO_SRC.get("ar")) else "en"
+    vid_src = VIDEO_SRC.get(vid_lang) or ("assets/video/intro-%s.mp4" % vid_lang)
     vid_note = " · الصوت في الفيديو إنجليزي" if (ar and vid_lang == "en") else ""
 
     acad_facts = "".join(f'<div class="acad-fact"><strong>{E(n)}</strong><span>{E(l)}</span></div>' for n, l in c["academic"]["facts"])
@@ -420,7 +444,7 @@ def render(lang: str) -> str:
       </div>
       <figure class="video-frame">
         <video controls preload="none" playsinline poster="assets/video/poster-{vid_lang}.jpg">
-          <source src="assets/video/intro-{vid_lang}.mp4" type="video/mp4">
+          <source src="{vid_src}" type="video/mp4">
         </video>
         <figcaption>{E(c["video"]["caption"])}{vid_note}</figcaption>
       </figure>
@@ -444,6 +468,7 @@ def render(lang: str) -> str:
         <span class="eyebrow eyebrow-dark"><i></i>{E(c["services"]["eyebrow"])}</span>
         <h2>{E(c["services"]["title"])}</h2>
         <p>{E(c["services"]["lead"])}</p>
+        <p class="voice-persona"><span class="vp-dot" aria-hidden="true"></span>{E(voice_line)}</p>
       </div>
       <div class="grid-2">{services}</div>
     </div>
@@ -505,6 +530,9 @@ def render(lang: str) -> str:
         <h2>{E(c["prog"]["title"])}</h2>
         <p>{E(c["prog"]["lead"])}</p>
       </div>
+      <p class="proof-platforms-label">{E(c["prog"]["creditsLabel"])}</p>
+      {credits_row}
+      <p class="credits-note">{E(c["prog"]["creditsNote"])}</p>
       <div class="prog-bar">
         <div class="prog-filters" id="progFilters">{prog_filters}</div>
         <span class="prog-count" id="progCount"></span>
