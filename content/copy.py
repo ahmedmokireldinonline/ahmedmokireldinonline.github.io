@@ -11,12 +11,12 @@ VIDEO_SRC = {"en": "", "ar": ""}
 VOICE_PERSONA = {
     "en": {
         "name": "Lara",
-        "line": "Voice: {name} — Ahmed's assistant, with a voice customised for Ahmed El Sayed.",
+        "line": "Voice: {name} — Ahmed's personal assistant, with a voice customised for Ahmed El Sayed.",
         "aria": "Listen to this service explained in {name}'s voice, Ahmed's assistant",
     },
     "ar": {
         "name": "لارا",
-        "line": "الصوت: {name} — مساعدة أحمد، بصوت مخصص لأحمد السيد.",
+        "line": "الصوت: {name} — مساعدة أحمد الشخصية، بصوت مخصص لأحمد السيد.",
         "aria": "اسمع شرح الخدمة بصوت {name}، مساعدة أحمد",
     },
 }
