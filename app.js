@@ -86,3 +86,24 @@
     });
   });
 })();
+
+(function () {
+  var form = document.getElementById('propForm');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var lang = form.getAttribute('data-lang') || 'en';
+    var wa = form.getAttribute('data-wa') || 'https://wa.me/201012025650';
+    var labels = lang === 'ar'
+      ? { ptype: 'نوع العقار', area: 'المساحة', price: 'السعر', beds: 'غرف النوم', baths: 'الحمامات', loc: 'الموقع', contact: 'التواصل', notes: 'تفاصيل' }
+      : { ptype: 'Property type', area: 'Area (m2)', price: 'Asking price', beds: 'Bedrooms', baths: 'Bathrooms', loc: 'Location', contact: 'Contact', notes: 'Notes' };
+    var head = lang === 'ar' ? 'عقار للعرض:' : 'Property to list:';
+    var lines = [head];
+    Object.keys(labels).forEach(function (k) {
+      var el = form.querySelector('[name="' + k + '"]');
+      if (el && el.value.trim()) lines.push(labels[k] + ': ' + el.value.trim());
+    });
+    var url = wa + '?text=' + encodeURIComponent(lines.join('\n'));
+    window.open(url, '_blank', 'noopener');
+  });
+})();
