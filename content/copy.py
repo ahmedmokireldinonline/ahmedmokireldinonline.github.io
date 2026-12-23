@@ -1,6 +1,28 @@
 
 # -*- coding: utf-8 -*-
 WA = "https://wa.me/201012025650"
+
+# Download gate: a Google Form in Ahmed's Drive records every request, and the
+# visitor's own WhatsApp hands the same details to him if the sheet write fails.
+# Nothing here contains a file link: the files stay private until he approves.
+DL_GATE = {
+    "action": "https://docs.google.com/forms/u/0/d/e/1FAIpQLSeUUIvV6d8hEjY0XEOeDMTvz0639SUklaOUR3OyDhE6Xp_c0A/formResponse",
+    "entries": {"app": "entry.2107879947", "name": "entry.725558226", "email": "entry.722805445"},
+}
+GATE_COPY = {
+    "en": {"button": "Download", "title": "Request the download",
+           "lead": "Leave your name and email. We review it, then send you the download link.",
+           "name": "Name", "email": "Email", "submit": "Send request", "close": "Close",
+           "done": "Your request is registered. We will review your email and send you the link.",
+           "wa": "Send it on WhatsApp too",
+           "waMsg": "Download request: {app}. Name: {name}. Email: {email}."},
+    "ar": {"button": "تحميل", "title": "اطلب التحميل",
+           "lead": "سيب اسمك وإيميلك. بنراجع الطلب، وبعدها بنبعتلك لينك التحميل.",
+           "name": "الاسم", "email": "الإيميل", "submit": "ابعت الطلب", "close": "إغلاق",
+           "done": "تم تسجيل طلبك. هنراجع إيميلك ونبعتلك اللينك.",
+           "wa": "ابعتها على واتساب كمان",
+           "waMsg": "طلب تحميل: {app}. الاسم: {name}. الإيميل: {email}."},
+}
 EMAIL = "ahmedmokireldin@gmail.com"
 # Where each language's intro video lives. Set a URL here and the build uses it
 # instead of the file in the repo; leave it empty to serve assets/video/intro-<lang>.mp4.
