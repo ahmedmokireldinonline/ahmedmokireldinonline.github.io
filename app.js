@@ -255,3 +255,64 @@
   var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if (isIOS && !standalone) setTimeout(function () { show(true); }, 6000);
 })();
+
+/* ---------- download request gate ---------- */
+(function () {
+  var gate = document.getElementById('dlGate');
+  if (!gate) return;
+  var form = document.getElementById('gateForm');
+  var done = document.getElementById('gateDone');
+  var waLink = document.getElementById('gateWa');
+  var lastFocus = null;
+
+  function open() {
+    lastFocus = document.activeElement;
+    gate.hidden = false;
+    var first = form.querySelector('input[name="gname"]');
+    if (first) first.focus();
+  }
+  function close() {
+    gate.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('[data-gate-open]').forEach(function (b) {
+    b.addEventListener('click', open);
+  });
+  gate.addEventListener('click', function (e) {
+    if (e.target === gate) close();
+  });
+  gate.querySelectorAll('[data-gate-close]').forEach(function (b) {
+    b.addEventListener('click', close);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !gate.hidden) close();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var lang = form.getAttribute('data-lang') || 'en';
+    var app = form.getAttribute('data-app') || '';
+    var name = form.querySelector('input[name="gname"]').value.trim();
+    var email = form.querySelector('input[name="gemail"]').value.trim();
+    if (!name || !email) return;
+
+    var msg = (lang === 'ar'
+      ? 'طلب تحميل: ' + app + '. الاسم: ' + name + '. الإيميل: ' + email + '.'
+      : 'Download request: ' + app + '. Name: ' + name + '. Email: ' + email + '.');
+    var waUrl = form.getAttribute('data-wa') + '?text=' + encodeURIComponent(msg);
+    if (waLink) waLink.setAttribute('href', waUrl);
+
+    try {
+      var body = new FormData();
+      body.append(form.getAttribute('data-e-app'), app);
+      body.append(form.getAttribute('data-e-name'), name);
+      body.append(form.getAttribute('data-e-email'), email);
+      fetch(form.getAttribute('data-action'), { method: 'POST', mode: 'no-cors', body: body }).catch(function () {});
+    } catch (err) {}
+
+    window.open(waUrl, '_blank', 'noopener');
+    form.hidden = true;
+    if (done) done.hidden = false;
+  });
+})();
