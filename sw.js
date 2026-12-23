@@ -1,5 +1,5 @@
-const CACHE = 'ahmed-site-v2-c1f06c8bfe';
-const SHELL = ['/', '/ar.html', '/tokens.3fb52941.css', '/styles.535b8948.css', '/app.1330088f.js', '/manifest.json', '/assets/logo.svg', '/assets/portrait-860.webp', '/assets/portrait.jpg', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/programs.json', '/assets/fonts/readex-pro-arabic.woff2', '/assets/fonts/readex-pro-latin.woff2'];
+const CACHE = 'ahmed-site-v2-4a1531a579';
+const SHELL = ['/', '/ar.html', '/tokens.3fb52941.css', '/styles.535b8948.css', '/app.59089f30.js', '/manifest.json', '/assets/logo.svg', '/assets/portrait-860.webp', '/assets/portrait.jpg', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/programs.json', '/assets/fonts/readex-pro-arabic.woff2', '/assets/fonts/readex-pro-latin.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
