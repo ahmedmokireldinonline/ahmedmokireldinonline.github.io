@@ -1,4 +1,4 @@
-const CACHE = 'ahmed-site-v3-d02d3cd3';
+const CACHE = 'ahmed-site-v3-d5f7c718';
 const SHELL = ['/', '/ar.html', '/tokens.3fb52941.css', '/styles.535b8948.css', '/app.59089f30.js', '/manifest.json', '/assets/logo.svg', '/assets/portrait-860.webp', '/assets/portrait.jpg', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/programs.json', '/assets/fonts/readex-pro-arabic.woff2', '/assets/fonts/readex-pro-latin.woff2'];
 
 self.addEventListener('install', (e) => {
