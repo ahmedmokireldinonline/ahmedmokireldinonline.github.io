@@ -1,4 +1,4 @@
-const CACHE = 'ahmed-site-v2-4a1531a579';
+const CACHE = 'ahmed-site-v3-9f2c7d10';
 const SHELL = ['/', '/ar.html', '/tokens.3fb52941.css', '/styles.535b8948.css', '/app.59089f30.js', '/manifest.json', '/assets/logo.svg', '/assets/portrait-860.webp', '/assets/portrait.jpg', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/programs.json', '/assets/fonts/readex-pro-arabic.woff2', '/assets/fonts/readex-pro-latin.woff2'];
 
 self.addEventListener('install', (e) => {
@@ -26,7 +26,7 @@ self.addEventListener('fetch', (e) => {
   // Pages: network first, so a new build is visible immediately.
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
