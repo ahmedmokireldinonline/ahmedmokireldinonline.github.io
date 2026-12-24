@@ -27,6 +27,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="../../../tokens.3fb52941.css">
 <link rel="stylesheet" href="../../../styles.535b8948.css">
+<style>
+.proj-icon{width:76px;height:76px;border-radius:20px;display:block;margin:0 0 16px;box-shadow:0 14px 30px -18px rgba(6,17,35,.65);background:#fff}
+.video-frame{position:relative}
+.vid-icon{position:absolute;inset-inline-start:24px;top:24px;width:54px;height:54px;border-radius:14px;background:rgba(6,17,35,.62);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;padding:7px;pointer-events:none;z-index:2}
+.vid-icon img{width:100%;height:100%;border-radius:9px;display:block}
+.shots-phone{grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px}
+.shots-desktop{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
+@media (max-width:560px){.shots-phone{grid-template-columns:repeat(2,minmax(0,1fr))}.shots-desktop{grid-template-columns:1fr}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -46,6 +55,8 @@
 <main id="main">
   <section class="sec proj-hero">
     <div class="wrap">
+      
+      <img class="proj-icon" src="../../../assets/projects/printer-control/icon.png" alt="" width="76" height="76">
       <p class="eyebrow eyebrow-dark"><i></i>ويندوز · طابور الطباعة</p>
       <h1>Printer Control</h1>
       <div class="plat"><span class="plat-badge"><span>Windows</span></span></div>
@@ -72,8 +83,9 @@
       <ul class="ticks"><li>استيراد ملفات للطبع، ومعاينتها بعدد الصفحات قبل ما تطلع.</li><li>إيقاف واستكمال الطابور بدل ما توقف السبولر كله.</li><li>تقرير أوامر: اللي اتبعت، واللي طلع، وللأمر اللي فشل الخطأ وطريقة إصلاحه.</li><li>اكتشاف الطابعة لوحدها لما الكابل يتوصل.</li><li>تشخيص بكلام واضح، ويقول صريح لو الكابل هو اللي محتاج تغيير.</li><li>أداة إصلاح لتحديثات ويندوز.</li><li>ختم المستند بنص أو صورة قبل الطبع.</li><li>واجهة عربي وإنجليزي؛ وكل إصلاح بيغير إعداد في النظام بيسأل الأول.</li></ul>
     </div>
   </section>
-  <style>.proj-video.wide{max-width:760px}.proj-video.wide video{aspect-ratio:16/9}</style><section class="sec" id="watch"><div class="wrap"><h2>شاهده</h2><p class="sec-lead">التطبيق مشروح في حدود دقيقة.</p><figure class="video-frame proj-video wide"><video controls preload="none" playsinline poster="../../../assets/projects/printer-control/poster-ar.jpg"><source src="../../../assets/projects/printer-control/video-ar.mp4" type="video/mp4"></video><figcaption>الصوت: لارا — مساعدة أحمد الشخصية، بصوت مخصص لأحمد السيد.</figcaption></figure></div></section>
+  <style>.proj-video.wide{max-width:760px}.proj-video.wide video{aspect-ratio:16/9}</style><section class="sec" id="watch"><div class="wrap"><h2>شاهده</h2><p class="sec-lead">التطبيق مشروح في حدود دقيقة.</p><figure class="video-frame proj-video wide"><video controls preload="none" playsinline poster="../../../assets/projects/printer-control/poster-ar.jpg"><source src="../../../assets/projects/printer-control/video-ar.mp4" type="video/mp4"></video><span class="vid-icon" aria-hidden="true"><img src="../../../assets/projects/printer-control/icon.png" alt="" width="40" height="40"></span><figcaption>الصوت: لارا — مساعدة أحمد الشخصية، بصوت مخصص لأحمد السيد.</figcaption></figure></div></section>
   
+  <section class="sec" id="screens"><div class="wrap"><h2>شاشات</h2><p class="sec-lead">شاشات حقيقية من التطبيق تتحط هنا. كل إطار مكان متحدد: حط الملف في المسار اللي تحته وهتظهر الشاشة مكان العلامة.</p><div class="shots shots-desktop"><figure class="shot"><img src="../../../assets/projects/printer-control/shot-1.png" width="800" height="500" alt="" loading="lazy"><figcaption>shot-1.png · 1440 × 900</figcaption></figure><figure class="shot"><img src="../../../assets/projects/printer-control/shot-2.png" width="800" height="500" alt="" loading="lazy"><figcaption>shot-2.png · 1440 × 900</figcaption></figure><figure class="shot"><img src="../../../assets/projects/printer-control/shot-3.png" width="800" height="500" alt="" loading="lazy"><figcaption>shot-3.png · 1440 × 900</figcaption></figure></div></div></section>
   <section class="sec sec-alt"><div class="wrap"><h2>الصلاحيات اللي بيطلبها</h2><ul class="ticks"></ul></div></section>
   <section class="sec">
     <div class="wrap proj-cta">

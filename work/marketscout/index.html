@@ -27,6 +27,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="../../tokens.3fb52941.css">
 <link rel="stylesheet" href="../../styles.535b8948.css">
+<style>
+.proj-icon{width:76px;height:76px;border-radius:20px;display:block;margin:0 0 16px;box-shadow:0 14px 30px -18px rgba(6,17,35,.65);background:#fff}
+.video-frame{position:relative}
+.vid-icon{position:absolute;inset-inline-start:24px;top:24px;width:54px;height:54px;border-radius:14px;background:rgba(6,17,35,.62);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;padding:7px;pointer-events:none;z-index:2}
+.vid-icon img{width:100%;height:100%;border-radius:9px;display:block}
+.shots-phone{grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px}
+.shots-desktop{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
+@media (max-width:560px){.shots-phone{grid-template-columns:repeat(2,minmax(0,1fr))}.shots-desktop{grid-template-columns:1fr}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,6 +55,8 @@
 <main id="main">
   <section class="sec proj-hero">
     <div class="wrap">
+      
+      <img class="proj-icon" src="../../assets/projects/marketscout/icon.png" alt="" width="76" height="76">
       <p class="eyebrow eyebrow-dark"><i></i>Desktop · data collection</p>
       <h1>MarketScout</h1>
       <div class="plat"><span class="plat-badge"><span>Windows · macOS · Linux</span></span></div>
@@ -72,8 +83,9 @@
       <ul class="ticks"><li>A source catalog of about 190 data sources; some work out of the box, the rest take your own API key, and a custom connector covers anything not listed.</li><li>Bulk collection by country into a local database, with a match preview before anything is collected.</li><li>Saved filters over the collected data.</li><li>An AI catalog of 39 providers for chat, embedding, image and voice, plus local keyless options such as Ollama and LM Studio.</li><li>Optional one-click AI analysis in the report, labelled with the model that wrote it.</li><li>Export to JSON, CSV, TXT, Excel and Word, plus a PDF summary report.</li><li>Keys stay local in a separate keys file, each bound to the address it was saved for.</li><li>Arabic and English interface.</li></ul>
     </div>
   </section>
-  <style>.proj-video.wide{max-width:760px}.proj-video.wide video{aspect-ratio:16/9}</style><section class="sec" id="watch"><div class="wrap"><h2>Watch it</h2><p class="sec-lead">The app explained in about a minute.</p><figure class="video-frame proj-video wide"><video controls preload="none" playsinline poster="../../assets/projects/marketscout/poster-en.jpg"><source src="../../assets/projects/marketscout/video-en.mp4" type="video/mp4"></video><figcaption>Voice: Lara — Ahmed&#x27;s personal assistant, with a voice customised for Ahmed El Sayed.</figcaption></figure></div></section>
+  <style>.proj-video.wide{max-width:760px}.proj-video.wide video{aspect-ratio:16/9}</style><section class="sec" id="watch"><div class="wrap"><h2>Watch it</h2><p class="sec-lead">The app explained in about a minute.</p><figure class="video-frame proj-video wide"><video controls preload="none" playsinline poster="../../assets/projects/marketscout/poster-en.jpg"><source src="../../assets/projects/marketscout/video-en.mp4" type="video/mp4"></video><span class="vid-icon" aria-hidden="true"><img src="../../assets/projects/marketscout/icon.png" alt="" width="40" height="40"></span><figcaption>Voice: Lara — Ahmed&#x27;s personal assistant, with a voice customised for Ahmed El Sayed.</figcaption></figure></div></section>
   
+  <section class="sec" id="screens"><div class="wrap"><h2>Screens</h2><p class="sec-lead">Real screens from the app go here. Each frame is a marked slot: drop a file at the path under it and the screenshot appears in place of the placeholder.</p><div class="shots shots-desktop"><figure class="shot"><img src="../../assets/projects/marketscout/shot-1.png" width="800" height="500" alt="" loading="lazy"><figcaption>shot-1.png · 1440 × 900</figcaption></figure><figure class="shot"><img src="../../assets/projects/marketscout/shot-2.png" width="800" height="500" alt="" loading="lazy"><figcaption>shot-2.png · 1440 × 900</figcaption></figure><figure class="shot"><img src="../../assets/projects/marketscout/shot-3.png" width="800" height="500" alt="" loading="lazy"><figcaption>shot-3.png · 1440 × 900</figcaption></figure></div></div></section>
   <section class="sec sec-alt"><div class="wrap"><h2>Permissions it asks for</h2><ul class="ticks"></ul></div></section>
   <section class="sec">
     <div class="wrap proj-cta">
