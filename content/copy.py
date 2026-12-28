@@ -83,7 +83,14 @@ C = {
      {"brand": "tiktok", "label": "TikTok", "verified": False},
    ],
    "plateRole": "Growth & software builder",
-   "ticker": ["Meta & TikTok ads","Lead generation","WhatsApp Business API","Make · n8n · ClickUp","Custom AI models","SaaS platforms","Android apps","Company formation","Data delivery","Prompt engineering"],
+   "ticker": [
+     ["meta", "Meta"], ["tiktok", "TikTok"], ["whatsapp", "WhatsApp Business API"],
+     ["make", "Make"], ["n8n", "n8n"], ["clickup", "ClickUp"],
+     ["img:assets/brands/sendpulse.png", "SendPulse"],
+     ["google", "Google"], ["android", "Android"], ["supabase", "Supabase"],
+     ["shopify", "Shopify"], ["linkedin", "LinkedIn"], ["reddit", "Reddit"],
+     ["perplexity", "Perplexity"],
+   ],
  },
  "what": {
    "eyebrow": "What I do",
@@ -226,7 +233,14 @@ C = {
      {"brand": "tiktok", "label": "TikTok", "verified": False},
    ],
    "plateRole": "مطوّر نمو وبرمجيات",
-   "ticker": ["إعلانات ميتا وتيك توك","توليد ليدز","واتساب بزنس API","Make وn8n وClickUp","نماذج ذكاء اصطناعي مخصصة","منصات SaaS","تطبيقات أندرويد","تأسيس شركات","تسليم بيانات","هندسة البرومبت"],
+   "ticker": [
+     ["meta", "Meta"], ["tiktok", "TikTok"], ["whatsapp", "WhatsApp Business API"],
+     ["make", "Make"], ["n8n", "n8n"], ["clickup", "ClickUp"],
+     ["img:assets/brands/sendpulse.png", "SendPulse"],
+     ["google", "Google"], ["android", "Android"], ["supabase", "Supabase"],
+     ["shopify", "Shopify"], ["linkedin", "LinkedIn"], ["reddit", "Reddit"],
+     ["perplexity", "Perplexity"],
+   ],
  },
  "what": {
    "eyebrow": "شغلي مع العملاء",
