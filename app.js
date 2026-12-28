@@ -316,3 +316,19 @@
     if (done) done.hidden = false;
   });
 })();
+
+// A deploy must not need a manual cache clear: compare this page's build stamp
+// with the published one, and reload once when the page is older than the build.
+(function () {
+  var meta = document.querySelector('meta[name="build"]');
+  if (!meta || !window.fetch) return;
+  fetch('version.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (v) {
+      if (!v || !v.build || v.build === meta.content) return;
+      if (sessionStorage.getItem('build-reload') === v.build) return;
+      sessionStorage.setItem('build-reload', v.build);
+      location.reload();
+    })
+    .catch(function () {});
+})();
