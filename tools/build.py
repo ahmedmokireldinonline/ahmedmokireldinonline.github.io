@@ -424,6 +424,7 @@ def render(lang: str) -> str:
       <div>
         <span class="eyebrow"><i></i>{E(c["hero"]["eyebrow"])}</span>
         <h1>{E(c["hero"]["name"])}</h1>
+        <div class="hero-badges">{hero_badges}</div>
         <div class="role">{E(c["hero"]["role"])}</div>
         <p class="lead">{E(c["hero"]["lead"])}</p>
         <div class="hero-actions">
@@ -431,7 +432,6 @@ def render(lang: str) -> str:
           <a class="btn btn-light" href="#services">{E(c["hero"]["cta2"])}</a>
         </div>
         <div class="hero-meta">{chips}</div>
-        <div class="hero-badges">{hero_badges}</div>
       </div>
       <div class="portrait-card">
         <picture>
@@ -1142,6 +1142,20 @@ for _page in _PAGES:
     for _src, _out in _ASSET_MAP.items():
         _html = _html.replace(_src, _out)
     _page.write_text(_html, encoding="utf-8")
+
+# ---- build stamp ---------------------------------------------------------
+# GitHub Pages serves HTML with a ten-minute cache, so a phone can keep an old
+# page after a deploy. Every page carries this stamp, and app.js compares it
+# with /version.json (fetched with no-store) and reloads once when they differ.
+import hashlib as _hash
+_stamp = _hash.sha256(((ROOT / "index.html").read_bytes() + (ROOT / "ar.html").read_bytes())).hexdigest()[:12]
+for _page in _PAGES:
+    _t = _page.read_text(encoding="utf-8")
+    if 'name="build"' not in _t:
+        _t = _t.replace("</title>", '</title>\n<meta name="build" content="%s">' % _stamp, 1)
+        _page.write_text(_t, encoding="utf-8")
+(ROOT / "version.json").write_text('{"build": "%s"}\n' % _stamp, encoding="utf-8")
+print("build stamp:", _stamp)
 
 _sw = ROOT / "sw.js"
 _swt = _sw.read_text(encoding="utf-8")
