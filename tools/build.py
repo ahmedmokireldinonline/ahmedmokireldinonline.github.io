@@ -72,6 +72,12 @@ _BRAND_CACHE = {}
 _GRAD_N = [0]
 
 
+# Rendered only for a badge whose "verified" flag is True.
+CHECK_SVG = ('<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" '
+             'stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '
+             'xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"/></svg>')
+
+
 def brand_svg(key, size=22, color=None, extra_class=""):
     """Inline the official Simple Icons glyph for a brand, in its brand colour."""
     if key not in _BRAND_CACHE:
@@ -174,6 +180,11 @@ def render(lang: str) -> str:
         f'<a href="{href}">{E(label)}</a>' for _, label, href in c["nav"]
     )
     chips = "".join(f'<span class="chip">{E(x)}</span>' for x in c["hero"]["chips"])
+    hero_badges = "".join(
+        '<span class="hero-badge"><span class="hb-logo">%s</span><span class="hb-label">%s</span>%s</span>'
+        % (brand_svg(b["brand"], 15), E(b["label"]),
+           ('<span class="hb-check">%s</span>' % CHECK_SVG) if b.get("verified") else "")
+        for b in c["hero"].get("badges", []))
     ticker_items = c["hero"]["ticker"]
     ticker = "".join(f"<span>{E(t)}</span>" for t in ticker_items + ticker_items)
 
@@ -420,6 +431,7 @@ def render(lang: str) -> str:
           <a class="btn btn-light" href="#services">{E(c["hero"]["cta2"])}</a>
         </div>
         <div class="hero-meta">{chips}</div>
+        <div class="hero-badges">{hero_badges}</div>
       </div>
       <div class="portrait-card">
         <picture>
