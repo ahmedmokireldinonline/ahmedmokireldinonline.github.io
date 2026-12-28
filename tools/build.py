@@ -186,7 +186,15 @@ def render(lang: str) -> str:
            ('<span class="hb-check">%s</span>' % CHECK_SVG) if b.get("verified") else "")
         for b in c["hero"].get("badges", []))
     ticker_items = c["hero"]["ticker"]
-    ticker = "".join(f"<span>{E(t)}</span>" for t in ticker_items + ticker_items)
+    def ticker_chip(brand, label):
+        mark = ('<img src="%s" alt="" width="18" height="18" loading="lazy">' % brand[4:]
+                if brand.startswith("img:") else brand_svg(brand, 18))
+        # A mark that is near-black would vanish on the dark strip; those sit on
+        # a small white disc so the official colour still reads.
+        dark = brand in ("tiktok", "openai", "vercel", "threads", "facebook")
+        return ('<span class="ticker-item"><span class="tk-mark%s">%s</span><span>%s</span></span>'
+                % (" on-white" if dark else "", mark, E(label)))
+    ticker = "".join(ticker_chip(b, l) for b, l in ticker_items + ticker_items)
 
     pillars = "\n".join(
         f'''<article class="card pillar">
