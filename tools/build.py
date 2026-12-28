@@ -801,7 +801,7 @@ def render_project(lang, proj):
                               '.proj-video.wide video{aspect-ratio:16/9}</style>' + video_html)
 
     perms = ""
-    if proj.get("permissions"):
+    if proj.get("permissions") and proj["permissions"].get(lang):
         perms = ('<section class="sec sec-alt"><div class="wrap"><h2>%s</h2><ul class="ticks">%s</ul></div></section>'
                  % (E(c["proj_page"]["permissions"]), ul(proj["permissions"][lang])))
 
