@@ -74,7 +74,14 @@ C = {
    "profile": "Growth and software builder with 13+ years across digital marketing, AI automation and product development. I build SaaS products and Android applications for small companies and startups, from the data model and the interface to the automation running behind it.",
    "cta1": "WhatsApp me",
    "cta2": "See what I do",
-   "chips": ["13+ years", "Giza, Egypt", "Arabic & English", "Meta Tech Provider"],
+   "chips": ["13+ years", "Giza, Egypt", "Arabic & English"],
+   # Platform badges in the hero. Set "verified" to True only for an account that
+   # really carries the platform's verification; the tick renders from that flag.
+   "badges": [
+     {"brand": "meta", "label": "Meta Tech Provider", "verified": False},
+     {"brand": "whatsapp", "label": "WhatsApp Business API", "verified": False},
+     {"brand": "tiktok", "label": "TikTok", "verified": False},
+   ],
    "plateRole": "Growth & software builder",
    "ticker": ["Meta & TikTok ads","Lead generation","WhatsApp Business API","Make · n8n · ClickUp","Custom AI models","SaaS platforms","Android apps","Company formation","Data delivery","Prompt engineering"],
  },
@@ -212,7 +219,12 @@ C = {
    "profile": "مطوّر نمو وبرمجيات، خبرة 13+ سنة بين التسويق الرقمي وأتمتة الذكاء الاصطناعي وتطوير المنتجات. ببني منتجات SaaS وتطبيقات أندرويد للشركات الصغيرة والستارتب، من تصميم البيانات والواجهة لحد الأتمتة اللي شغالة في الخلفية.",
    "cta1": "كلّمني على واتساب",
    "cta2": "شوف الخدمات",
-   "chips": ["13+ سنة خبرة","الجيزة، مصر","عربي وإنجليزي","Meta Tech Provider"],
+   "chips": ["13+ سنة خبرة","الجيزة، مصر","عربي وإنجليزي"],
+   "badges": [
+     {"brand": "meta", "label": "Meta Tech Provider", "verified": False},
+     {"brand": "whatsapp", "label": "WhatsApp Business API", "verified": False},
+     {"brand": "tiktok", "label": "TikTok", "verified": False},
+   ],
    "plateRole": "مطوّر نمو وبرمجيات",
    "ticker": ["إعلانات ميتا وتيك توك","توليد ليدز","واتساب بزنس API","Make وn8n وClickUp","نماذج ذكاء اصطناعي مخصصة","منصات SaaS","تطبيقات أندرويد","تأسيس شركات","تسليم بيانات","هندسة البرومبت"],
  },
