@@ -15,7 +15,7 @@ from content.copy import C, WA, EMAIL, LINKS, SOCIAL, VIDEO_SRC, VOICE_PERSONA, 
 from content.projects import PROJECTS
 from tools.brands import BRANDS
 
-BASE = "https://ahmedmokireldinonline.github.io/"
+BASE = "https://verifybusiness.online/"
 E = html.escape
 
 PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.5-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>'
@@ -766,6 +766,17 @@ def render_project(lang, proj):
         shots = ('<section class="sec"><div class="wrap"><h2>%s</h2><div class="shots">%s</div></div></section>'
                  % (E(c["proj_page"]["screens"]), "".join(cells)))
 
+    wide = ""
+    if proj.get("wide_shots"):
+        cells = []
+        for en_name, ar_name, alts in proj["wide_shots"]:
+            name = ar_name if lang == "ar" else en_name
+            src = "%sassets/projects/%s/%s.webp" % (up, proj["slug"], name)
+            cells.append('<figure class="shot-wide"><img src="%s" alt="%s" width="1200" height="610" loading="lazy">'
+                         '<figcaption>%s</figcaption></figure>' % (src, E(alts[lang]), E(alts[lang])))
+        wide = ('<section class="sec"><div class="wrap"><h2>%s</h2><div class="shots-wide">%s</div></div></section>'
+                % (E(c["proj_page"]["screens"]), "".join(cells)))
+
     video_html = ""
     if proj.get("video"):
         v = proj["video"]
@@ -920,6 +931,7 @@ def render_project(lang, proj):
   </section>
   {video_html}
   {shots}
+  {wide}
   {perms}
   <section class="sec">
     <div class="wrap proj-cta">
@@ -961,6 +973,17 @@ def render_work_index(lang):
 <link rel="canonical" href="{BASE}{"ar/work/" if ar else "work/"}">
 <link rel="alternate" hreflang="en" href="{BASE}work/">
 <link rel="alternate" hreflang="ar" href="{BASE}ar/work/">
+<link rel="alternate" hreflang="x-default" href="{BASE}work/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{E(c["proj_page"]["allWork"])} — {E(c["brandName"])}">
+<meta property="og:description" content="{E(c["proj_page"]["workLead"])}">
+<meta property="og:url" content="{BASE}{"ar/work/" if ar else "work/"}">
+<meta property="og:image" content="{BASE}assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{"ar_EG" if ar else "en_US"}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{BASE}assets/og.jpg">
 <link rel="icon" href="{up}favicon.ico" sizes="any">
 <link rel="preload" href="{up}assets/fonts/readex-pro-{("arabic" if ar else "latin")}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}tokens.css">
@@ -1031,7 +1054,7 @@ def write_project_pages():
     '<xhtml:link rel="alternate" hreflang="ar" href="' + BASE + 'ar.html"/>'
     '<xhtml:link rel="alternate" hreflang="x-default" href="' + BASE + '"/></url>\n'
     '</urlset>\n', encoding="utf-8")
-(ROOT / "llms.txt").write_text(LLMS, encoding="utf-8")
+(ROOT / "llms.txt").write_text(LLMS.replace("https://ahmedmokireldinonline.github.io/", BASE), encoding="utf-8")
 # ---- service worker: generated, so the cache list and version can never drift ----
 import hashlib
 
