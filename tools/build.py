@@ -876,6 +876,8 @@ def render_project(lang, proj):
 <meta property="og:image" content="{BASE}assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}favicon.ico" sizes="any">
+<link rel="icon" href="{up}assets/icon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="{up}assets/icon-16.png" type="image/png" sizes="16x16">
 <link rel="icon" href="{up}assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <link rel="preload" href="{up}assets/fonts/readex-pro-{("arabic" if ar else "latin")}.woff2" as="font" type="font/woff2" crossorigin>
@@ -985,6 +987,11 @@ def render_work_index(lang):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{BASE}assets/og.jpg">
 <link rel="icon" href="{up}favicon.ico" sizes="any">
+<link rel="icon" href="{up}assets/icon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="{up}assets/icon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="{up}assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
+<link rel="manifest" href="{up}manifest.json">
 <link rel="preload" href="{up}assets/fonts/readex-pro-{("arabic" if ar else "latin")}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}tokens.css">
 <link rel="stylesheet" href="{up}styles.css">
@@ -1032,6 +1039,10 @@ def write_project_pages():
 
     urls = pair(BASE, BASE + "ar.html", "1.0")
     urls += pair(BASE + "work/", BASE + "ar/work/", "0.8")
+    # Pages that are kept by hand rather than rendered from content/projects.py,
+    # but are linked from the navigation and are live, so they belong in the map.
+    for _slug, _pri in (("program-2027/", "0.9"), ("work/hermes/", "0.7")):
+        urls += pair(BASE + _slug, BASE + "ar/" + _slug, _pri)
     for _p in PROJECTS:
         urls += pair(BASE + "work/" + _p["slug"] + "/", BASE + "ar/work/" + _p["slug"] + "/", "0.7")
     (ROOT / "sitemap.xml").write_text(
@@ -1147,6 +1158,7 @@ print("wrote index.html", len(render("en")), "ar.html", len(render("ar")))
 def version_assets():
     import hashlib as _h
     pairs = []
+    stale = {}
     for src, stem, ext in (("tokens.css", "tokens", ".css"),
                            ("styles.css", "styles", ".css"),
                            ("app.js", "app", ".js")):
@@ -1158,11 +1170,12 @@ def version_assets():
         for old in ROOT.glob("%s.*%s" % (stem, ext)):
             if old.name != out and old.name != src:
                 print("stale asset to delete from the repo:", old.name)
+                stale[old.name] = out
                 old.unlink()
-    return dict(pairs)
+    return dict(pairs), stale
 
 
-_ASSET_MAP = version_assets()
+_ASSET_MAP, _STALE_MAP = version_assets()
 _PAGES = [ROOT / "index.html", ROOT / "ar.html"]
 for _base in ("work", "ar/work"):
     _d = ROOT / _base
@@ -1172,6 +1185,11 @@ for _page in _PAGES:
     _html = _page.read_text(encoding="utf-8")
     for _src, _out in _ASSET_MAP.items():
         _html = _html.replace(_src, _out)
+    # Pages that the build does not render itself (kept by hand, or left from an
+    # older project list) still point at the previous hashed names; move them on
+    # to the current ones so a CSS or JS change cannot break them.
+    for _old, _new in _STALE_MAP.items():
+        _html = _html.replace(_old, _new)
     _page.write_text(_html, encoding="utf-8")
 
 # ---- build stamp ---------------------------------------------------------
